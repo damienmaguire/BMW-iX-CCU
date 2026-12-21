@@ -49,9 +49,18 @@
 
 ---
 
-## 3. Files Included in This Package
+## 3. Connector Pinout — `N8` `A662*1B` (58-pin LV)
+
+BMW ISTA mating-face pinout for Combined Charging Unit **`N8`**, LV connector **`A662*1B`** (BMW PN `8526162` / `12528526161`). Diagram orientation: CCU male header, looking into the CCU from outside. Full pin assignment, other `N8` connectors, and bench signal mapping: [CCU01_PHYSICAL_SIGNALS.md](CCU01_PHYSICAL_SIGNALS.md). Printable / downloadable PDF: [../images/bmw_ix_ccu_a662_1b_pinout_mating_face.pdf](../images/bmw_ix_ccu_a662_1b_pinout_mating_face.pdf).
+
+![BMW iX CCU N8 A662*1B 58-pin mating-face pinout](../images/bmw_ix_ccu_a662_1b_pinout_mating_face.png)
+
+---
+
+## 4. Files Included in This Package
 - `README.md` — Variant/manufacturer matrix and executive summary.
 - `CCU01_BENCH_CAN_SPEC.md` — Hardware M_CAN baud-rate verification, SecOC verdict, E2E DataIDs, decompiled signal layouts, and step-by-step bench bring-up recipe.
+- `CCU01_PHYSICAL_SIGNALS.md` — Physical bench signals, BMW ISTA `A662*1B` 58-pin LV connector pinout, and other `N8` connectors.
 - `CCU01_LIMITS_AND_SENSORS.md` — Matched `swfk_000097c9` / `97d0` calibration limits, IEC 61851-1 PP thresholds, and thermal fallback notes.
 - `CCU01_AUDIT_PASSES.md` — Detailed 4-pass reverse-engineering log with exact flash/Ghidra addresses.
 - `bmw_ix_ccu01.dbc` — Strict `cantools`-validated DBC (152 messages, 187 signals).
