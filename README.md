@@ -51,6 +51,14 @@ BMW ISTA mating-face pinout for Combined Charging Unit **`N8`**, connector **`A6
 
 ---
 
+## 3D CAD / Packaging Envelope
+
+Photo-estimated packaging model of the CCU housing, connectors, coolant ports, and mounting feet. Dimensions are **±10–15%** and should be checked with a tape measure. FreeCAD edit instructions, the STEP export, and the salvage photo sheet live in [`cad/`](cad/).
+
+![BMW iX CCU 4-view 3D CAD preview](cad/bmw_ix_ccu_3d_preview.png)
+
+---
+
 ## Quick Start (Linux / SocketCAN)
 
 Bring up `can0` (`AE_CAN_FD`, CAN-FD + BRS required):
@@ -123,6 +131,7 @@ pytest -v
 
 ## DBC Files & Reverse-Engineering Findings
 
+- **3D CAD / packaging envelope**: [`cad/`](cad/) (parametric FreeCAD model, STEP export, preview, and photo sheet)
 - **DBC files**: [`dbc/bmw_ix_ccu01.dbc`](dbc/bmw_ix_ccu01.dbc) (Panasonic 11 kW) and [`dbc/bmw_ix_ccu02.dbc`](dbc/bmw_ix_ccu02.dbc) (Delta 22 kW)
 - **Panasonic 11 kW (`CCU_01_EV`) notes**:
   - [Overview & variant matrix](docs/ccu01/README.md)
