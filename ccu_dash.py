@@ -146,6 +146,56 @@ class CcuDashApp:
         self.log_event("DID sweep complete; %d active DTCs" % len(self.last_dtcs))
         return res, self.last_dtcs
 
+    # --- Diagnostics panel -------------------------------------------------
+    def _diag_ready(self):
+        """Make sure the AE bus is open and transmit is armed before a UDS request."""
+        if self.ctrl is None or self.ctrl.ae_bus is None:
+            raise RuntimeError("AE_CAN_FD bus is not open")
+        if not self.armed:
+            self.arm_tx(True)
+            time.sleep(0.25)
+
+    def diag_identify(self):
+        """Read the ECU identity DIDs and return a list of tidy rows."""
+        self._diag_ready()
+        rows = [self.ctrl.read_did(d) for d in cb.DIAG_IDENTITY_DIDS]
+        self.log_event("Diagnostics: ECU identify (%d DIDs)" % len(rows))
+        return rows
+
+    def diag_read_dtcs(self):
+        """Read active DTCs (19 02 FF) with group labels and status flags."""
+        self._diag_ready()
+        dtcs = self.ctrl.query_uds_dtcs()
+        if dtcs is None:
+            raise RuntimeError("No reply to DTC read (19 02 FF)")
+        self.last_dtcs = dtcs
+        self.log_event("Diagnostics: %d active DTCs" % len(dtcs))
+        return dtcs
+
+    def diag_clear_dtcs(self):
+        """Clear all DTCs (14 FF FF FF), then read them again."""
+        self._diag_ready()
+        ok, msg = self.ctrl.clear_dtcs()
+        self.log_event("Diagnostics: clear DTCs -> %s" % msg)
+        dtcs = self.ctrl.query_uds_dtcs() or []
+        self.last_dtcs = dtcs
+        return ok, msg, dtcs
+
+    def diag_sweep(self):
+        """Run the bench DID sweep as structured rows, plus a DTC read."""
+        self._diag_ready()
+        rows = [self.ctrl.read_did(d, timeout=0.5) for d in cb.UDS_SWEEP_DIDS]
+        dtcs = self.ctrl.query_uds_dtcs() or []
+        self.last_dtcs = dtcs
+        self.log_event("Diagnostics: bench sweep %d DIDs, %d DTCs" % (len(rows), len(dtcs)))
+        return rows, dtcs
+
+    def diag_read_did(self, text):
+        """Read one DID typed by the user as hex (ValueError if not valid hex)."""
+        did = cb.parse_hex_did(text)
+        self._diag_ready()
+        return self.ctrl.read_did(did)
+
     def bus_status(self):
         now = time.monotonic()
         res = {}
@@ -354,6 +404,28 @@ def make_handler(app):
                 if path == "/api/uds-sweep":
                     res, dtcs = app.run_uds_sweep()
                     return self._send_json(200, dict(ok=True, uds=res, dtcs=dtcs, state=app.snapshot()))
+                # Diagnostics panel endpoints
+                if path == "/api/diag/identify":
+                    return self._send_json(200, dict(ok=True, rows=app.diag_identify()))
+                if path == "/api/diag/dtc-read":
+                    return self._send_json(200, dict(ok=True, dtcs=app.diag_read_dtcs()))
+                if path == "/api/diag/dtc-clear":
+                    # The browser must send confirm=true; protects against stray clicks/requests
+                    if body.get("confirm") is not True:
+                        return self._send_json(400, dict(ok=False, error="Clear DTCs needs confirm=true"))
+                    ok, msg, dtcs = app.diag_clear_dtcs()
+                    return self._send_json(200, dict(ok=ok, message=msg, dtcs=dtcs))
+                if path == "/api/diag/sweep":
+                    rows, dtcs = app.diag_sweep()
+                    return self._send_json(200, dict(ok=True, rows=rows, dtcs=dtcs,
+                                                     variant=app.state.profile["name"],
+                                                     time=time.strftime("%Y-%m-%d %H:%M:%S")))
+                if path == "/api/diag/did":
+                    try:
+                        row = app.diag_read_did(body.get("did", ""))
+                    except ValueError as e:
+                        return self._send_json(400, dict(ok=False, error=str(e)))
+                    return self._send_json(200, dict(ok=True, row=row))
                 if path == "/api/unlock":
                     with app.state.lock:
                         if "allow_dcdc" in body:

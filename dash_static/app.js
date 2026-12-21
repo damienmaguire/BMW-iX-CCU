@@ -150,5 +150,106 @@ document.getElementById("ccsOn").onclick = async () => render(await post("/api/c
 document.getElementById("ccsOff").onclick = async () => render(await post("/api/ccs", { active: false }));
 window.addEventListener("keydown", (e) => { if (e.key === "Escape") post("/api/estop", {}).then(render); });
 
+// ===================== DIAGNOSTICS PANEL =====================
+// Small helper: escape text before putting it into the table HTML.
+function esc(t) { return String(t === undefined || t === null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+// One DID result -> the "value" text: ASCII if it is text, else hex, else the error.
+function didValue(r) { return r.ok ? (r.ascii || r.hex || "(empty)") : r.error; }
+
+function renderDtcs(dtcs, note) {
+  const body = document.getElementById("diagDtcBody");
+  body.innerHTML = dtcs.length ? dtcs.map(d =>
+    "<tr><td>" + esc(d.code) + "</td><td>" + esc(d.group) + "</td><td>" +
+    esc((d.flags || []).join(", ") || "none") + " (0x" + d.status.toString(16).toUpperCase().padStart(2, "0") + ")</td></tr>").join("")
+    : '<tr><td colspan="3" class="muted">No active fault codes.</td></tr>';
+  document.getElementById("diagDtcNote").textContent = note || "";
+}
+
+// Identify ECU
+document.getElementById("diagIdBtn").onclick = async () => {
+  const res = await post("/api/diag/identify", {});
+  if (!res.ok) return;
+  document.getElementById("diagIdBody").innerHTML = res.rows.map(r =>
+    "<tr><td>" + r.did + "</td><td>" + esc(r.label) + "</td><td" + (r.ok ? "" : ' class="bad"') + ">" + esc(didValue(r)) + "</td></tr>").join("");
+};
+
+// Read DTCs
+document.getElementById("diagDtcBtn").onclick = async () => {
+  const res = await post("/api/diag/dtc-read", {});
+  if (res.ok) renderDtcs(res.dtcs, "Read at " + new Date().toLocaleTimeString());
+};
+
+// Clear DTCs: first click only shows "Yes, clear all" / "Cancel" so it cannot happen by accident.
+function showClearConfirm(on) {
+  document.getElementById("diagClearBtn").hidden = on;
+  document.getElementById("diagClearYes").hidden = !on;
+  document.getElementById("diagClearNo").hidden = !on;
+}
+document.getElementById("diagClearBtn").onclick = () => showClearConfirm(true);
+document.getElementById("diagClearNo").onclick = () => showClearConfirm(false);
+document.getElementById("diagClearYes").onclick = async () => {
+  showClearConfirm(false);
+  const res = await post("/api/diag/dtc-clear", { confirm: true });
+  if (res.dtcs) renderDtcs(res.dtcs, (res.ok ? "Cleared. " : "Clear failed: ") + res.message + " (fresh read shown)");
+};
+
+// Read a single DID
+async function readDid(text) {
+  document.getElementById("diagDidIn").value = text;
+  const res = await post("/api/diag/did", { did: text });
+  const box = document.getElementById("diagDidBox");
+  if (!res.ok) { box.textContent = "Error: " + res.error; return; }
+  const r = res.row;
+  box.textContent = "DID 0x" + r.did + (r.label ? "  (" + r.label + ")" : "") + "\n" +
+    (r.ok ? "Hex:   " + (r.hex || "(empty)") + "\nASCII: " + (r.ascii || "(not text)") : "Error: " + r.error);
+}
+document.getElementById("diagDidBtn").onclick = () => readDid(document.getElementById("diagDidIn").value);
+document.getElementById("diagDidIn").onkeydown = (e) => { if (e.key === "Enter") readDid(e.target.value); };
+// Quick-pick buttons for common bench DIDs
+["F186", "F18C", "F190", "401E", "401F", "E407", "E680"].forEach(d => {
+  const b = document.createElement("button");
+  b.className = "btn small"; b.textContent = d; b.onclick = () => readDid(d);
+  document.getElementById("diagQuick").appendChild(b);
+});
+
+// Bench DID sweep with filter, copy and download
+let lastSweep = null;
+function renderSweep() {
+  const body = document.getElementById("diagSweepBody");
+  if (!lastSweep) return;
+  const f = document.getElementById("diagFilter").value.trim().toLowerCase();
+  const rows = lastSweep.rows.filter(r => !f || [r.did, r.label, r.hex, r.ascii, r.error].join(" ").toLowerCase().includes(f));
+  body.innerHTML = rows.map(r => "<tr><td>" + r.did + "</td><td>" + esc(r.label) + "</td><td>" + esc(r.hex) +
+    "</td><td" + (r.ok ? "" : ' class="bad"') + ">" + esc(r.ok ? r.ascii : r.error) + "</td></tr>").join("") ||
+    '<tr><td colspan="4" class="muted">No rows match the filter.</td></tr>';
+}
+function sweepReport() {
+  if (!lastSweep) return "No sweep run yet.";
+  const lines = ["BMW iX CCU bench snapshot (" + lastSweep.variant + ") " + lastSweep.time, ""];
+  lastSweep.rows.forEach(r => lines.push("22 " + r.did + "  " + (r.ok ? r.hex + (r.ascii ? "  '" + r.ascii + "'" : "") : r.error) + "  [" + r.label + "]"));
+  lines.push("", "Active DTCs: " + lastSweep.dtcs.length);
+  lastSweep.dtcs.forEach(d => lines.push("  " + d.code + "  " + d.group + "  (" + (d.flags || []).join(", ") + ")"));
+  return lines.join("\n");
+}
+document.getElementById("diagSweepBtn").onclick = async () => {
+  const res = await post("/api/diag/sweep", {});
+  if (!res.ok) return;
+  lastSweep = res;
+  renderSweep();
+  renderDtcs(res.dtcs, "From sweep at " + res.time);
+};
+document.getElementById("diagFilter").oninput = renderSweep;
+document.getElementById("diagCopyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText(sweepReport()); showBanner("Report copied to clipboard"); setTimeout(hideBanner, 1500); }
+  catch (e) { showBanner("Copy failed - use Download JSON instead"); }
+};
+document.getElementById("diagJsonBtn").onclick = () => {
+  if (!lastSweep) return showBanner("Run the sweep first");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(lastSweep, null, 2)], { type: "application/json" }));
+  a.download = "ccu_bench_snapshot_" + lastSweep.time.replace(/[: ]/g, "-") + ".json";
+  a.click();
+};
+
 poll();
 setInterval(poll, 500);

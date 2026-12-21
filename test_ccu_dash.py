@@ -103,3 +103,75 @@ def test_dash_variants_dcdc_obc_ccs_and_tx_decoding(extra_args, expected_key, ex
         server.shutdown()
         server.server_close()
         app.shutdown()
+
+
+# ----------------------------------------------------------------------------
+# Diagnostics panel endpoints (mock / --demo mode only - nothing hits real CAN)
+# ----------------------------------------------------------------------------
+@pytest.fixture(params=[[], ["--variant", "ccu02"]], ids=["ccu01", "ccu02"])
+def diag_server(request):
+    base, app, server = _make_server(request.param)
+    time.sleep(0.3)
+    yield base
+    server.shutdown()
+    app.shutdown()
+
+
+def test_diag_panel_in_html(diag_server):
+    code, html = _get(diag_server + "/")
+    assert code == 200 and b"DIAGNOSTICS" in html and b"diagClearYes" in html
+
+
+def test_diag_identify(diag_server):
+    code, res = _post(diag_server + "/api/diag/identify", {})
+    assert code == 200 and res["ok"]
+    rows = {r["did"]: r for r in res["rows"]}
+    assert list(rows) == ["F186", "F18A", "F18B", "F18C", "F190", "F150"]
+    assert all(r["ok"] for r in rows.values())
+    assert rows["F190"]["ascii"] == "WBYMOCK0000000001"
+    assert rows["F186"]["hex"] == "01"
+
+
+def test_diag_dtc_read_has_groups_and_flags(diag_server):
+    code, res = _post(diag_server + "/api/diag/dtc-read", {})
+    assert code == 200 and res["ok"]
+    d0, d1 = res["dtcs"]
+    assert d0["code"] == "0x224050" and "HVIL" in d0["group"]
+    assert d0["flags"] == ["test failed", "confirmed"]
+    assert d1["flags"] == ["confirmed"] and d1["group"].startswith("CAN / E2E")
+
+
+def test_diag_dtc_clear_needs_confirm_then_rereads(diag_server):
+    code, res = _post(diag_server + "/api/diag/dtc-clear", {})
+    assert code == 400 and not res["ok"]
+    code, res = _post(diag_server + "/api/diag/dtc-read", {})
+    assert len(res["dtcs"]) == 2          # still there: unconfirmed clear did nothing
+    code, res = _post(diag_server + "/api/diag/dtc-clear", {"confirm": True})
+    assert code == 200 and res["ok"] and res["message"] == "DTCs cleared" and res["dtcs"] == []
+
+
+def test_diag_sweep(diag_server):
+    import ccu_bench as cb
+    code, res = _post(diag_server + "/api/diag/sweep", {})
+    assert code == 200 and res["ok"]
+    assert len(res["rows"]) == len(cb.UDS_SWEEP_DIDS) == 57
+    assert all(r["ok"] for r in res["rows"])
+    assert len(res["dtcs"]) == 2 and res["time"] and res["variant"]
+
+
+@pytest.mark.parametrize("did_text,did", [("F186", "F186"), ("0x401e", "401E"), ("e4 07", "E407")])
+def test_diag_single_did(diag_server, did_text, did):
+    code, res = _post(diag_server + "/api/diag/did", {"did": did_text})
+    assert code == 200 and res["ok"] and res["row"]["did"] == did and res["row"]["ok"]
+    assert res["row"]["hex"]
+
+
+def test_diag_single_did_unsupported_gives_nrc(diag_server):
+    code, res = _post(diag_server + "/api/diag/did", {"did": "1234"})
+    assert code == 200 and not res["row"]["ok"] and "NRC 0x31" in res["row"]["error"]
+
+
+@pytest.mark.parametrize("bad", ["", "XYZ", "F1866", "12G4"])
+def test_diag_single_did_invalid_hex(diag_server, bad):
+    code, res = _post(diag_server + "/api/diag/did", {"did": bad})
+    assert code == 400 and not res["ok"] and "hex" in res["error"]

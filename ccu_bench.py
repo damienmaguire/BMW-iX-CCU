@@ -865,7 +865,8 @@ def parse_dtc_response(payload):
     body = payload[3:]
     for i in range(0, len(body) - 3, 4):
         code = (body[i] << 16) | (body[i + 1] << 8) | body[i + 2]
-        out.append(dict(code="0x%06X" % code, status=body[i + 3], group=classify_dtc(code)))
+        st = body[i + 3]
+        out.append(dict(code="0x%06X" % code, status=st, group=classify_dtc(code), flags=dtc_status_flags(st)))
     return out
 
 
@@ -884,6 +885,73 @@ UDS_SWEEP_DIDS = OrderedDict(
         0xE5D1, 0xE5D2, 0xE5D3, 0xE5D4, 0xE5D5, 0xE5E3, 0xE5E4, 0xE5E5)]
     + [(d, "16-bit live sensor / analog channel [U]") for d in range(0xE680, 0xE687)]
 )
+
+
+# ----------------------------------------------------------------------------
+# Diagnostics helpers used by the dashboard Diagnostics panel (plain-English output)
+# ----------------------------------------------------------------------------
+# Standard ISO 14229 DTC status byte bits, lowest bit first.
+DTC_STATUS_BITS = (
+    (0x01, "test failed"),
+    (0x02, "failed this cycle"),
+    (0x04, "pending"),
+    (0x08, "confirmed"),
+    (0x10, "not completed since clear"),
+    (0x20, "failed since clear"),
+    (0x40, "not completed this cycle"),
+    (0x80, "warning lamp requested"),
+)
+
+# Common ISO 14229 negative response codes, so a refusal reads in plain English.
+UDS_NRC_NAMES = {
+    0x10: "general reject", 0x11: "service not supported", 0x12: "sub-function not supported",
+    0x13: "wrong message length", 0x22: "conditions not correct", 0x31: "request out of range (DID not supported)",
+    0x33: "security access denied", 0x72: "general programming failure", 0x78: "response pending",
+    0x7E: "sub-function not supported in this session", 0x7F: "service not supported in this session",
+}
+
+# ECU identity DIDs read by the Diagnostics panel's "Identify ECU" button.
+DIAG_IDENTITY_DIDS = (0xF186, 0xF18A, 0xF18B, 0xF18C, 0xF190, 0xF150)
+
+
+def dtc_status_flags(status):
+    """Turn a DTC status byte into a list of plain-English flags."""
+    return [name for bit, name in DTC_STATUS_BITS if status & bit]
+
+
+def did_label(did):
+    """Known label for a DID from Ian's lists, or an empty string."""
+    return UDS_SWEEP_DIDS.get(did) or UDS_VERIFY_DIDS.get(did) or ""
+
+
+def parse_hex_did(text):
+    """Accept 'F186', '0xF186' or 'f1 86'. Returns an int 0..0xFFFF or raises ValueError."""
+    t = str(text).strip().lower().replace(" ", "")
+    if t.startswith("0x"):
+        t = t[2:]
+    if not t or len(t) > 4 or any(c not in "0123456789abcdef" for c in t):
+        raise ValueError("DID must be 1-4 hex digits, e.g. F186")
+    return int(t, 16)
+
+
+def describe_did_response(did, resp):
+    """Structured result for one 22 read: raw hex, printable ASCII, label, any refusal reason."""
+    out = dict(did="%04X" % did, label=did_label(did), ok=False, hex="", ascii="", error="")
+    if resp is None:
+        out["error"] = "no reply (timeout)"
+    elif len(resp) >= 3 and resp[0] == 0x7F:
+        out["error"] = "refused: NRC 0x%02X %s" % (resp[2], UDS_NRC_NAMES.get(resp[2], ""))
+    elif len(resp) >= 3 and resp[0] == 0x62:
+        data = resp[3:]
+        out["ok"] = True
+        out["hex"] = " ".join("%02X" % b for b in data)
+        printable = "".join(chr(b) if 32 <= b < 127 else "." for b in data)
+        # Only show ASCII when most of the bytes are printable text
+        if data and sum(32 <= b < 127 for b in data) >= max(2, len(data) * 0.6):
+            out["ascii"] = printable
+    else:
+        out["error"] = "unexpected reply: " + " ".join("%02X" % b for b in resp)
+    return out
 
 
 def format_uds_response(payload):
@@ -1254,6 +1322,13 @@ class MockCanBus:
                 if len(req) >= 3 and req[0] == 0x22:
                     did = (req[1] << 8) | req[2]
                     mock_dids = {
+                        # Sample identity answers so the GUI can be previewed without hardware
+                        0xF186: bytes([0x01]),                      # default session
+                        0xF18B: bytes([0x22, 0x06, 0x14]),          # build date 2022-06-14 (BCD)
+                        0xF18C: b"MOCK0012345",                    # serial number
+                        0xF190: b"WBYMOCK0000000001",              # 17-character sample VIN
+                        0xF150: bytes([0x0A, 0x1B, 0x2C]),          # hardware ID
+                        0x401E: bytes([0x00, 0x7D, 0x01]),          # KL30 sample
                         0xF101: self.profile["mock_swfl"],
                         0xF18A: self.profile["mock_supplier"],
                         0xF195: self.profile["mock_version"],
@@ -1265,9 +1340,17 @@ class MockCanBus:
                     else:
                         resp = bytes([0x7F, 0x22, 0x31])
                 elif len(req) >= 2 and req[0] == 0x19 and req[1] == 0x02:
-                    resp = bytes([0x59, 0x02, 0xFF,
-                                  0x22, 0x40, 0x50, 0x09,
-                                  0xD7, 0x90, 0x12, 0x08])
+                    # Two sample faults until a mock "Clear DTCs" empties the list
+                    if getattr(self, "_mock_dtcs_cleared", False):
+                        resp = bytes([0x59, 0x02, 0xFF])
+                    else:
+                        resp = bytes([0x59, 0x02, 0xFF,
+                                      0x22, 0x40, 0x50, 0x09,
+                                      0xD7, 0x90, 0x12, 0x08])
+                elif len(req) >= 4 and req[0] == 0x14:
+                    # Clear all DTCs (14 FF FF FF): positive reply 0x54
+                    self._mock_dtcs_cleared = True
+                    resp = bytes([0x54])
                 if resp is not None:
                     self._rx_queue.append(SimpleMsg(
                         ID_UDS_RESP,
@@ -1447,6 +1530,22 @@ class CcuBenchController:
         """Read active DTCs (19 02 FF) and label each by prefix group."""
         resp = self.send_uds_request(bytes([0x19, 0x02, 0xFF]), timeout=timeout)
         return None if resp is None else parse_dtc_response(resp)
+
+    def read_did(self, did, timeout=1.0):
+        """Read one DID (22 HI LO) and return a structured, plain-English result."""
+        resp = self.send_uds_request(bytes([0x22, (did >> 8) & 0xFF, did & 0xFF]), timeout=timeout)
+        return describe_did_response(did, resp)
+
+    def clear_dtcs(self, timeout=2.0):
+        """Clear all DTCs (14 FF FF FF). Returns (ok, message)."""
+        resp = self.send_uds_request(bytes([0x14, 0xFF, 0xFF, 0xFF]), timeout=timeout)
+        if resp is None:
+            return False, "no reply (timeout)"
+        if resp[0] == 0x54:
+            return True, "DTCs cleared"
+        if resp[0] == 0x7F and len(resp) >= 3:
+            return False, "refused: NRC 0x%02X %s" % (resp[2], UDS_NRC_NAMES.get(resp[2], ""))
+        return False, "unexpected reply: " + " ".join("%02X" % b for b in resp)
 
     def query_uds_sweep(self, timeout=0.5):
         """Read each bench DID in UDS_SWEEP_DIDS (22 HI LO); returns ordered results."""

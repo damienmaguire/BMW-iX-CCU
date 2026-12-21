@@ -38,6 +38,51 @@
     <pre class="mono-box" id="dtcBox">DTCs: not read yet.</pre>
   </section>
 
+  <!-- DIAGNOSTICS: every UDS tool in one place (0x6F1 -> 0x63A) -->
+  <section class="card wide" id="diagCard">
+    <div class="card-head"><span class="card-title">DIAGNOSTICS &middot; UDS TOOLS (0x6F1 &rarr; 0x63A)</span></div>
+    <div class="diag-grid">
+      <div>
+        <div class="card-head"><span class="sub-title">Identify ECU</span>
+          <button class="btn primary" id="diagIdBtn">Identify ECU</button></div>
+        <div class="table-wrap"><table><thead><tr><th>DID</th><th>What it is</th><th>Value</th></tr></thead>
+          <tbody id="diagIdBody"><tr><td colspan="3" class="muted">Not read yet.</td></tr></tbody></table></div>
+      </div>
+      <div>
+        <div class="card-head"><span class="sub-title">Fault codes (DTCs)</span>
+          <span class="controls">
+            <button class="btn primary" id="diagDtcBtn">Read DTCs</button>
+            <button class="btn danger" id="diagClearBtn">Clear DTCs</button>
+            <button class="btn danger" id="diagClearYes" hidden>Yes, clear all</button>
+            <button class="btn" id="diagClearNo" hidden>Cancel</button>
+          </span></div>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Group</th><th>Status</th></tr></thead>
+          <tbody id="diagDtcBody"><tr><td colspan="3" class="muted">Not read yet.</td></tr></tbody></table></div>
+        <p class="note" id="diagDtcNote"></p>
+      </div>
+      <div>
+        <div class="card-head"><span class="sub-title">Read one DID</span></div>
+        <div class="controls">
+          <input type="text" id="diagDidIn" placeholder="e.g. F186" maxlength="6">
+          <button class="btn primary" id="diagDidBtn">Read</button>
+          <span id="diagQuick"></span>
+        </div>
+        <pre class="mono-box" id="diagDidBox">Type a DID in hex and press Read.</pre>
+      </div>
+      <div>
+        <div class="card-head"><span class="sub-title">Bench DID sweep</span>
+          <span class="controls">
+            <button class="btn primary" id="diagSweepBtn">Run sweep</button>
+            <button class="btn" id="diagCopyBtn">Copy report</button>
+            <button class="btn" id="diagJsonBtn">Download JSON</button>
+          </span></div>
+        <input type="text" id="diagFilter" placeholder="Filter (DID, label or value)">
+        <div class="table-wrap"><table><thead><tr><th>DID</th><th>What it is</th><th>Hex</th><th>ASCII / note</th></tr></thead>
+          <tbody id="diagSweepBody"><tr><td colspan="4" class="muted">Not run yet.</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
   <section class="card">
     <div class="card-head">
       <span class="card-title">LV DC-DC CONTROL &middot; 0x3EB ON SEC_CAN (E2E P01 0x0E7A)</span>

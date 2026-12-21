@@ -97,6 +97,8 @@ Launch the browser dashboard on port **8767** (demo mode, no hardware):
 python3 ccu_dash.py --demo
 ```
 
+The dashboard has a **Diagnostics** panel: identify the ECU, read and clear fault codes (with a confirm step), read any single DID in hex, and run the bench DID sweep with a filter, copy-report and JSON download. In `--demo` mode it shows sample answers, so you can try it without hardware.
+
 Launch the browser dashboard on live SocketCAN (starts LISTEN-ONLY until you click **Arm TX**):
 
 ```bash
