@@ -1,0 +1,179 @@
+/* BMW EDH05 / Auxiliary LIN Heater — Extracted LDF (IHKA5 / BCP / IHKA4)
+ * Generated from static firmware analysis (Pass 1 + Pass 2 verified).
+ * Contains BOTH BMW HV-bus LIN heaters:
+ *   - EDH_7A (NAD 0x7A): TX 0x36 (PID 0x76), RX 0x37 (PID 0x37), RX 0x38 (PID 0x78)
+ *   - EDH_50 (NAD 0x50): TX 0x26 (PID 0xA6), RX 0x25 (PID 0x25)
+ */
+
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: IHKA_BCP, 10 ms, 0.1 ms;
+  Slaves: EDH_7A, EDH_50;
+}
+
+Signals {
+  /* --- Heater #1 (NAD 0x7A): TX 0x36 --- */
+  EDH7A_EnableStage:   4, 15, IHKA_BCP, EDH_7A;
+  EDH7A_OpMode:        2,  3, IHKA_BCP, EDH_7A;
+  EDH7A_Reserved_B0:   2,  0, IHKA_BCP, EDH_7A;
+  EDH7A_CtrlMode:      3,  7, IHKA_BCP, EDH_7A;
+  EDH7A_PowerLimitStg: 4, 15, IHKA_BCP, EDH_7A;
+  EDH7A_PowerReq:      8, 255, IHKA_BCP, EDH_7A;
+  EDH7A_TempSetpt:     8, 255, IHKA_BCP, EDH_7A;
+
+  /* --- Heater #1 (NAD 0x7A): RX 0x37 --- */
+  EDH7A_St1_B0_Lo:     4, 15, EDH_7A, IHKA_BCP;
+  EDH7A_St1_B0_Hi:     4, 15, EDH_7A, IHKA_BCP;
+  EDH7A_St1_B1_Lo:     4, 15, EDH_7A, IHKA_BCP;
+  EDH7A_St1_B1_4_5:    2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St1_B1_6_7:    2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St1_Telem_B2:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St1_Telem_B3:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St1_Telem_B4:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St1_Telem_B5:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St1_Telem_B6:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St1_B7_6_7:    2,  3, EDH_7A, IHKA_BCP;
+
+  /* --- Heater #1 (NAD 0x7A): RX 0x38 --- */
+  EDH7A_St2_Telem_B0:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St2_B1_Lo:     4, 15, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B1_4:  2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B1_6:  2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B2_0:  2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St2_St_B2_2:   4, 15, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B2_6:  2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B3_0:  3,  7, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B3_3:  3,  7, EDH_7A, IHKA_BCP;
+  EDH7A_Flt_PCBTemp1:  2,  3, EDH_7A, IHKA_BCP; /* DTC 0x8012DB */
+  EDH7A_St2_Flt_B4_0:  2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B4_2:  2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Flt_B4_4:  2,  3, EDH_7A, IHKA_BCP;
+  EDH7A_Flt_E71473:    2,  3, EDH_7A, IHKA_BCP; /* DTC 0xE71473 */
+  EDH7A_St2_Telem_B5:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St2_Telem_B6:  8, 255, EDH_7A, IHKA_BCP;
+  EDH7A_St2_B7_0_4:    5, 31, EDH_7A, IHKA_BCP;
+  EDH7A_RespErr:       1,  0, EDH_7A, IHKA_BCP;
+  EDH7A_St2_B7_6_7:    2,  3, EDH_7A, IHKA_BCP;
+
+  /* --- Heater #2 (NAD 0x50): TX 0x26 & RX 0x25 --- */
+  EDH50_PowerReq:      8, 255, IHKA_BCP, EDH_50;
+  EDH50_Telem_B0:      8, 255, EDH_50, IHKA_BCP;
+  EDH50_Telem_B1:      8, 255, EDH_50, IHKA_BCP;
+  EDH50_Telem_B2:      8, 255, EDH_50, IHKA_BCP;
+  EDH50_Telem_B3:      8, 255, EDH_50, IHKA_BCP;
+  EDH50_Telem_B4:      8, 255, EDH_50, IHKA_BCP;
+  EDH50_St_B5_2:       2,  3, EDH_50, IHKA_BCP;
+  EDH50_Flt_B5_6:      2,  3, EDH_50, IHKA_BCP;
+  EDH50_Flt_B6_0:      2,  3, EDH_50, IHKA_BCP;
+  EDH50_Flt_E70C44:    2,  3, EDH_50, IHKA_BCP; /* DTC 0xE70C44 */
+  EDH50_Flt_8011E6:    2,  3, EDH_50, IHKA_BCP; /* DTC 0x8011E6 */
+  EDH50_St_B6_6:       2,  3, EDH_50, IHKA_BCP;
+  EDH50_Flt_PCBTempLo: 2,  3, EDH_50, IHKA_BCP; /* DTC 0x8012DD */
+  EDH50_RespErr:       1,  0, EDH_50, IHKA_BCP;
+}
+
+Frames {
+  EDH7A_Cmd: 0x36, IHKA_BCP, 8 {
+    EDH7A_EnableStage,   0;
+    EDH7A_OpMode,        4;
+    EDH7A_Reserved_B0,   6;
+    EDH7A_CtrlMode,      8;
+    EDH7A_PowerLimitStg, 11;
+    EDH7A_PowerReq,      16;
+    EDH7A_TempSetpt,     24;
+  }
+  EDH7A_Status1: 0x37, EDH_7A, 8 {
+    EDH7A_St1_B0_Lo,     0;
+    EDH7A_St1_B0_Hi,     4;
+    EDH7A_St1_B1_Lo,     8;
+    EDH7A_St1_B1_4_5,    12;
+    EDH7A_St1_B1_6_7,    14;
+    EDH7A_St1_Telem_B2,  16;
+    EDH7A_St1_Telem_B3,  24;
+    EDH7A_St1_Telem_B4,  32;
+    EDH7A_St1_Telem_B5,  40;
+    EDH7A_St1_Telem_B6,  48;
+    EDH7A_St1_B7_6_7,    62;
+  }
+  EDH7A_Status2: 0x38, EDH_7A, 8 {
+    EDH7A_St2_Telem_B0,  0;
+    EDH7A_St2_B1_Lo,     8;
+    EDH7A_St2_Flt_B1_4,  12;
+    EDH7A_St2_Flt_B1_6,  14;
+    EDH7A_St2_Flt_B2_0,  16;
+    EDH7A_St2_St_B2_2,   18;
+    EDH7A_St2_Flt_B2_6,  22;
+    EDH7A_St2_Flt_B3_0,  24;
+    EDH7A_St2_Flt_B3_3,  27;
+    EDH7A_Flt_PCBTemp1,  30;
+    EDH7A_St2_Flt_B4_0,  32;
+    EDH7A_St2_Flt_B4_2,  34;
+    EDH7A_St2_Flt_B4_4,  36;
+    EDH7A_Flt_E71473,    38;
+    EDH7A_St2_Telem_B5,  40;
+    EDH7A_St2_Telem_B6,  48;
+    EDH7A_St2_B7_0_4,    56;
+    EDH7A_RespErr,       61;
+    EDH7A_St2_B7_6_7,    62;
+  }
+  EDH50_Cmd: 0x26, IHKA_BCP, 2 {
+    EDH50_PowerReq,      0;
+  }
+  EDH50_Status: 0x25, EDH_50, 8 {
+    EDH50_Telem_B0,      0;
+    EDH50_Telem_B1,      8;
+    EDH50_Telem_B2,      16;
+    EDH50_Telem_B3,      24;
+    EDH50_Telem_B4,      32;
+    EDH50_St_B5_2,       42;
+    EDH50_Flt_B5_6,      46;
+    EDH50_Flt_B6_0,      48;
+    EDH50_Flt_E70C44,    50;
+    EDH50_Flt_8011E6,    52;
+    EDH50_St_B6_6,       54;
+    EDH50_Flt_PCBTempLo, 56;
+    EDH50_RespErr,       63;
+  }
+}
+
+Node_attributes {
+  EDH_7A {
+    LIN_protocol = "2.0";
+    configured_NAD = 0x7A;
+    product_id = 0x7FFF, 0x0000, 0;
+    response_error = EDH7A_RespErr;
+    configurable_frames {
+      EDH7A_Cmd     = 0x0005;
+      EDH7A_Status1 = 0x0006;
+      EDH7A_Status2 = 0x0007;
+    }
+  }
+  EDH_50 {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x50;
+    response_error = EDH50_RespErr;
+    configurable_frames {
+      EDH50_Status;
+      EDH50_Cmd;
+    }
+  }
+}
+
+Schedule_tables {
+  Bench_EDH7A {
+    EDH7A_Cmd     delay 30 ms;
+    EDH7A_Status1 delay 20 ms;
+    EDH7A_Status2 delay 40 ms;
+  }
+  Bench_Both_Heaters {
+    EDH7A_Cmd     delay 30 ms;
+    EDH7A_Status1 delay 20 ms;
+    EDH7A_Status2 delay 40 ms;
+    EDH50_Cmd     delay 10 ms;
+    EDH50_Status  delay 20 ms;
+  }
+}
