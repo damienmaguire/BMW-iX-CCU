@@ -687,34 +687,58 @@ def decode_tx_08a(data):
     )
 
 
+def _scale_i_0p5a(raw):
+    """12-bit current: 0.5 A/bit, offset -1023 A. 0xFFD/E/F = init/error/invalid -> None [C]."""
+    if raw >= 0xFFD:
+        return None
+    return round(raw * 0.5 - 1023.0, 1)
+
+
+def _scale_u_0p5v(raw):
+    """12-bit voltage: 0.5 V/bit, offset 0 V, valid up to 0x7FE (1023 V) [C]."""
+    if raw > 0x7FE:
+        return None
+    return round(raw * 0.5, 1)
+
+
+TX_32B_FLAG_NAMES = {0xFFD: "init", 0xFFE: "error", 0xFFF: "invalid"}
+
+
 def decode_tx_32b(data):
     """
     Decode CCU -> BMS Tx frame 0x32B (24 B, E2E P05 DataID 0x0026) [C].
-    Bit layout confirmed from Pack_TxP05_2 @ 0x01162D64; physical scaling [U].
+    Physical scaling confirmed in Tx_0x32B_Builder @ 0x0134F178..0x0134F554:
+      six 12-bit currents (0.5 A/bit, -1023 A offset; 0xFFD/E/F = init/error/invalid)
+      two 12-bit voltages (0.5 V/bit). Remaining fields: bitfields [C], labels [U].
     """
     if len(data) < 24:
         return None
-    return dict(
+    i_pos = (("i1_a", 24), ("i2_a", 36), ("i3_a", 48), ("i4_a", 60), ("i5_a", 160), ("i6_a", 104))
+    out = dict(
         crc=data[0] | (data[1] << 8),
         crc_ok=e2e_p05_ok(DID_TX_32B, data, e2e_len=24),
         alive=get_bits(data, 16, 8),
-        u12_b3=get_bits(data, 24, 12),
-        u12_b4=get_bits(data, 36, 12),
-        u12_b6=get_bits(data, 48, 12),
-        u12_b7=get_bits(data, 60, 12),
-        u12_b9=get_bits(data, 72, 12),
-        u12_b10=get_bits(data, 84, 12),
+    )
+    flags = {}
+    for name, bpos in i_pos:
+        raw = get_bits(data, bpos, 12)
+        out[name] = _scale_i_0p5a(raw)
+        if raw in TX_32B_FLAG_NAMES:
+            flags[name] = TX_32B_FLAG_NAMES[raw]
+    out["u1_v"] = _scale_u_0p5v(get_bits(data, 72, 12))
+    out["u2_v"] = _scale_u_0p5v(get_bits(data, 84, 12))
+    out["flags"] = flags
+    out.update(
         stat_b12lo=get_bits(data, 96, 4),
         stat_b12hi=get_bits(data, 100, 4),
-        u12_b13=get_bits(data, 104, 12),
         u12_b14=get_bits(data, 116, 12),
         u16_b16=get_bits(data, 128, 16),
         u16_b18=get_bits(data, 144, 16),
-        u12_b20=get_bits(data, 160, 12),
         u12_b21=get_bits(data, 172, 12),
         stat_b23lo=get_bits(data, 184, 4),
         stat_b23hi=get_bits(data, 188, 4),
     )
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -807,6 +831,61 @@ class UdsReassembler:
         return None, False
 
 
+# BMW SP21 CCU DTC prefix classes from CCU01_UDS_AND_TELEMETRY.md (Dem table @ 0x010998F8) [C]
+DTC_PREFIX_CLASSES = (
+    (0xFFF000, 0x224000, "CCU OBC / LV DC-DC / charge port / HVIL / NTC"),
+    (0xFFFF00, 0x023A00, "CCU internal / communication"),
+    (0xFFF000, 0xD79000, "CAN / E2E / SecOC timeout / network"),
+    (0xFFF000, 0xBA0000, "CAN / E2E / SecOC timeout / network"),
+    (0xFFF000, 0xCE1000, "CAN / E2E / SecOC timeout / network"),
+    (0xFFF000, 0xE4D000, "CAN / E2E / SecOC timeout / network"),
+    (0xFFF000, 0x801000, "CAN / E2E / SecOC timeout / network"),
+    (0xFFF000, 0x030000, "BMW SP21 CCU group 0x030xxx"),
+    (0xFFF000, 0x031000, "BMW SP21 CCU group 0x031xxx"),
+    (0xFFF000, 0x032000, "BMW SP21 CCU group 0x032xxx"),
+    (0xFFF000, 0x038000, "BMW SP21 CCU group 0x038xxx"),
+    (0xFFF000, 0x039000, "BMW SP21 CCU group 0x039xxx"),
+    (0xFFF000, 0x03F000, "BMW SP21 CCU group 0x03Fxxx"),
+)
+
+
+def classify_dtc(code):
+    """Return a plain-English group label for a 3-byte BMW DTC code."""
+    for mask, prefix, label in DTC_PREFIX_CLASSES:
+        if (code & mask) == prefix:
+            return label
+    return "unclassified"
+
+
+def parse_dtc_response(payload):
+    """Parse a 59 02 response into a list of dicts (code, status, group)."""
+    out = []
+    if not payload or len(payload) < 3 or payload[0] != 0x59:
+        return out
+    body = payload[3:]
+    for i in range(0, len(body) - 3, 4):
+        code = (body[i] << 16) | (body[i + 1] << 8) | body[i + 2]
+        out.append(dict(code="0x%06X" % code, status=body[i + 3], group=classify_dtc(code)))
+    return out
+
+
+# Compact bench DID sweep from CCU01_UDS_AND_TELEMETRY.md (lengths [C], labels mostly [U])
+UDS_SWEEP_DIDS = OrderedDict(
+    [(0xF186, "Active diagnostic session"), (0xF18A, "System supplier ID"),
+     (0xF18B, "ECU manufacturing date"), (0xF18C, "ECU serial number"),
+     (0xF190, "VIN"), (0xF150, "BMW hardware / SVK ID"),
+     (0x401E, "Supply voltage KL30 & status"), (0x401F, "Supply voltage KL15 & status")]
+    + [(d, "CCU/OBC/DC-DC compact live reading [U]") for d in range(0xA8D0, 0xA8D5)]
+    + [(d, "Power-stage / HVIL / CP/PP / NTC / lock scalar [U]") for d in
+       (0xE407, 0xE408, 0xE409, 0xE40A, 0xE40B, 0xE4C5, 0xE4C6, 0xE4D5, 0xE4EE, 0xE4EF)]
+    + [(d, "Charge port / lock / NTC / OBC / LV DC-DC scalar [U]") for d in
+       (0xE50E, 0xE528, 0xE532, 0xE536, 0xE537, 0xE538, 0xE539, 0xE53A, 0xE53B, 0xE53C,
+        0xE563, 0xE570, 0xE5AD, 0xE5AE, 0xE5AF, 0xE5B0, 0xE5B1, 0xE5B2, 0xE5B3,
+        0xE5D1, 0xE5D2, 0xE5D3, 0xE5D4, 0xE5D5, 0xE5E3, 0xE5E4, 0xE5E5)]
+    + [(d, "16-bit live sensor / analog channel [U]") for d in range(0xE680, 0xE687)]
+)
+
+
 def format_uds_response(payload):
     if not payload:
         return "(empty)"
@@ -824,7 +903,7 @@ def format_uds_response(payload):
         for i in range(0, len(body) - 3, 4):
             code = (body[i] << 16) | (body[i + 1] << 8) | body[i + 2]
             st = body[i + 3]
-            dtcs.append("0x%06X(st=0x%02X)" % (code, st))
+            dtcs.append("0x%06X(st=0x%02X, %s)" % (code, st, classify_dtc(code)))
         return "DTCs (%d): %s" % (len(dtcs), ", ".join(dtcs) if dtcs else "none")
     return "SID 0x%02X: %s" % (sid, hexstr(payload[1:]))
 
@@ -1147,7 +1226,12 @@ class MockCanBus:
     def _build_mock_tx_32b(self, alive):
         buf = bytearray(24)
         set_bits(buf, 16, 8, alive)
-        set_bits(buf, 24, 12, 365)
+        set_bits(buf, 24, 12, int((10.0 + 1023.0) / 0.5))   # i1 = +10.0 A
+        for bpos in (36, 48, 60, 160):
+            set_bits(buf, bpos, 12, 2046)                    # 0.0 A
+        set_bits(buf, 104, 12, 0xFFD)                        # i6 = init
+        set_bits(buf, 72, 12, 730)                           # u1 = 365.0 V
+        set_bits(buf, 84, 12, 0)
         set_bits(buf, 128, 16, 2400 if self._sim_dcdc_enabled else 0)
         crc = e2e_p05_crc16(DID_TX_32B, buf, e2e_len=24)
         buf[0], buf[1] = crc & 0xFF, (crc >> 8) & 0xFF
@@ -1176,10 +1260,14 @@ class MockCanBus:
                     }
                     if did in mock_dids:
                         resp = bytes([0x62, req[1], req[2]]) + mock_dids[did]
+                    elif did in UDS_SWEEP_DIDS:
+                        resp = bytes([0x62, req[1], req[2], (did >> 8) & 0xFF, did & 0xFF])
                     else:
                         resp = bytes([0x7F, 0x22, 0x31])
                 elif len(req) >= 2 and req[0] == 0x19 and req[1] == 0x02:
-                    resp = bytes([0x59, 0x02, 0xFF])
+                    resp = bytes([0x59, 0x02, 0xFF,
+                                  0x22, 0x40, 0x50, 0x09,
+                                  0xD7, 0x90, 0x12, 0x08])
                 if resp is not None:
                     self._rx_queue.append(SimpleMsg(
                         ID_UDS_RESP,
@@ -1355,6 +1443,24 @@ class CcuBenchController:
             self.status.uds_results = results
         return results
 
+    def query_uds_dtcs(self, timeout=1.5):
+        """Read active DTCs (19 02 FF) and label each by prefix group."""
+        resp = self.send_uds_request(bytes([0x19, 0x02, 0xFF]), timeout=timeout)
+        return None if resp is None else parse_dtc_response(resp)
+
+    def query_uds_sweep(self, timeout=0.5):
+        """Read each bench DID in UDS_SWEEP_DIDS (22 HI LO); returns ordered results."""
+        results = OrderedDict()
+        for did, label in UDS_SWEEP_DIDS.items():
+            req = bytes([0x22, (did >> 8) & 0xFF, did & 0xFF])
+            resp = self.send_uds_request(req, timeout=timeout)
+            results["22 %04X (%s)" % (did, label)] = (
+                "NO REPLY (timeout)" if resp is None else format_uds_response(resp)
+            )
+        with self.status.lock:
+            self.status.uds_results = results
+        return results
+
     def safe_shutdown(self, disable_cycles=5):
         self.state.safe_disable()
         if self.transmit_enabled:
@@ -1395,6 +1501,7 @@ def build_parser():
     mode.add_argument("--listen", action="store_true", help="Listen only, transmit nothing (default)")
     mode.add_argument("--wake", action="store_true", help="Send 0x510 CanNm wake every 200 ms on AE_CAN_FD")
     mode.add_argument("--uds-id", action="store_true", help="Wake (0x510) + Step 1 UDS identity/DTC check (0x6F1->0x63A)")
+    mode.add_argument("--uds-sweep", action="store_true", help="Wake (0x510) + read the compact bench DID list and DTCs")
     mode.add_argument("--interactive", action="store_true", help="Interactive bench shell (starts in safe standby)")
 
     p.add_argument("--variant", choices=list(VARIANT_PROFILES.keys()), default=DEFAULT_VARIANT,
@@ -1448,6 +1555,8 @@ Limits: LV DC-DC %.2f..%.2f V (%.0f A) | OBC %.0f kW (%.1f..%.1f A) | CCS %.0f V
 Commands:
   status                         Show CCU wake state, DCDC/OBC/CCS commands, decoded 0x08A/0x32B
   uds                            Run Step 1 UDS identity & DTC query (0x6F1 -> 0x63A)
+  uds sweep                      Read the compact bench DID list (22 xx xx)
+  uds dtc                        Read active DTCs (19 02 FF) with group labels
   dcdc on [volts] [mode]         Enable LV DC-DC (needs --allow-dcdc; default 14.50 V, mode 1)
   dcdc vset <volts>              Change LV DC-DC voltage setpoint
   dcdc off                       Disable LV DC-DC (0x3EB EnableMode = 0)
@@ -1485,8 +1594,21 @@ Commands:
             elif cmd == "status":
                 print_status_line(ctrl.status, ctrl.state)
             elif cmd == "uds":
-                for k, v in ctrl.query_uds_identity().items():
-                    print("  %-44s -> %s" % (k, v))
+                sub = parts[1].lower() if len(parts) > 1 else ""
+                if sub == "sweep":
+                    for k, v in ctrl.query_uds_sweep().items():
+                        print("  %-60s -> %s" % (k, v))
+                elif sub == "dtc":
+                    dtcs = ctrl.query_uds_dtcs()
+                    if dtcs is None:
+                        print("No reply to 19 02 FF")
+                    elif not dtcs:
+                        print("No active DTCs")
+                    for d in dtcs or []:
+                        print("  %s st=0x%02X  %s" % (d["code"], d["status"], d["group"]))
+                else:
+                    for k, v in ctrl.query_uds_identity().items():
+                        print("  %-44s -> %s" % (k, v))
             elif cmd == "dcdc":
                 sub = parts[1].lower() if len(parts) > 1 else ""
                 if sub == "on":
@@ -1557,7 +1679,7 @@ Commands:
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
-    transmit = bool(args.wake or args.uds_id or args.interactive)
+    transmit = bool(args.wake or args.uds_id or args.uds_sweep or args.interactive)
     listen_only = not transmit
 
     csv_fp = None
@@ -1606,6 +1728,15 @@ def main(argv=None):
             ))
             for k, v in ctrl.query_uds_identity(timeout=1.5).items():
                 print("  %-44s -> %s" % (k, v))
+        elif args.uds_sweep:
+            time.sleep(0.3)
+            print("Variant: %s | bench DID sweep (%d DIDs)" % (state.profile["name"], len(UDS_SWEEP_DIDS)))
+            for k, v in ctrl.query_uds_sweep(timeout=0.5).items():
+                print("  %-60s -> %s" % (k, v))
+            dtcs = ctrl.query_uds_dtcs()
+            print("Active DTCs: %s" % ("NO REPLY" if dtcs is None else len(dtcs)))
+            for d in dtcs or []:
+                print("  %s st=0x%02X  %s" % (d["code"], d["status"], d["group"]))
         elif args.interactive:
             run_interactive(ctrl)
         else:

@@ -415,19 +415,19 @@ BO_ 782 TX_AE_30E: 8 CCU_01_EV
 BO_ 811 TX_AE_32B: 24 CCU_01_EV
  SG_ CRC_P05_32B : 0|16@1+ (1,0) [0|65535] "" BENCH_HOST
  SG_ ALIV_32B : 16|8@1+ (1,0) [0|255] "" BENCH_HOST
- SG_ CCU_U12_B3_32B : 24|12@1+ (1,0) [0|4095] "" BENCH_HOST
- SG_ CCU_U12_B4_32B : 36|12@1+ (1,0) [0|4095] "" BENCH_HOST
- SG_ CCU_U12_B6_32B : 48|12@1+ (1,0) [0|4095] "" BENCH_HOST
- SG_ CCU_U12_B7_32B : 60|12@1+ (1,0) [0|4095] "" BENCH_HOST
- SG_ CCU_U12_B9_32B : 72|12@1+ (1,0) [0|4095] "" BENCH_HOST
- SG_ CCU_U12_B10_32B : 84|12@1+ (1,0) [0|4095] "" BENCH_HOST
+ SG_ CCU_I_0P5A_1_32B : 24|12@1+ (0.5,-1023) [-1023|1023] "A" BENCH_HOST
+ SG_ CCU_I_0P5A_2_32B : 36|12@1+ (0.5,-1023) [-1023|1023] "A" BENCH_HOST
+ SG_ CCU_I_0P5A_3_32B : 48|12@1+ (0.5,-1023) [-1023|1023] "A" BENCH_HOST
+ SG_ CCU_I_0P5A_4_32B : 60|12@1+ (0.5,-1023) [-1023|1023] "A" BENCH_HOST
+ SG_ CCU_U_0P5V_1_32B : 72|12@1+ (0.5,0) [0|1023] "V" BENCH_HOST
+ SG_ CCU_U_0P5V_2_32B : 84|12@1+ (0.5,0) [0|1023] "V" BENCH_HOST
  SG_ CCU_STAT_B12LO_32B : 96|4@1+ (1,0) [0|15] "" BENCH_HOST
  SG_ CCU_STAT_B12HI_32B : 100|4@1+ (1,0) [0|15] "" BENCH_HOST
- SG_ CCU_U12_B13_32B : 104|12@1+ (1,0) [0|4095] "" BENCH_HOST
+ SG_ CCU_I_0P5A_6_32B : 104|12@1+ (0.5,-1023) [-1023|1023] "A" BENCH_HOST
  SG_ CCU_U12_B14_32B : 116|12@1+ (1,0) [0|4095] "" BENCH_HOST
  SG_ CCU_U16_B16_32B : 128|16@1+ (1,0) [0|65535] "" BENCH_HOST
  SG_ CCU_U16_B18_32B : 144|16@1+ (1,0) [0|65535] "" BENCH_HOST
- SG_ CCU_U12_B20_32B : 160|12@1+ (1,0) [0|4095] "" BENCH_HOST
+ SG_ CCU_I_0P5A_5_32B : 160|12@1+ (0.5,-1023) [-1023|1023] "A" BENCH_HOST
  SG_ CCU_U12_B21_32B : 172|12@1+ (1,0) [0|4095] "" BENCH_HOST
  SG_ CCU_STAT_B23LO_32B : 184|4@1+ (1,0) [0|15] "" BENCH_HOST
  SG_ CCU_STAT_B23HI_32B : 188|4@1+ (1,0) [0|15] "" BENCH_HOST
@@ -653,7 +653,7 @@ CM_ BO_ 326 "[C] AE_CAN_FD 32B E2E P05 DataID=0x001A (Unpack_0x146 @ 0x011649E4)
 CM_ BO_ 145 "[C] AE_CAN_FD 48B E2E P05 DataID=0x0027 (Unpack_0x091 @ 0x01164880, Consumer_0x091 @ 0x0134AEF8). First 32B payload identical to 0x0AA. Carries HV battery voltage (0.5V), 0.1A current (-1400..+3000A), 7x 12-bit 0.5A (-1023A offset) dynamic charge/discharge limits, and 3x offset-32768 16-bit signed fields.";
 CM_ BO_ 170 "[C] AE_CAN_FD 64B E2E P05 DataID=0x0028 (Unpack_0x0AA @ 0x01164AB8). First 32B payload identical to 0x091 (redundant SME channel).";
 CM_ BO_ 138 "[C] AE_CAN_FD 12B E2E P05 DataID=0x0076 (Pack_TxP05_1 @ 0x01162CC8, config @ 0x011619D4). Exact bitfields confirmed; signal physical scaling [U] pending live bench capture.";
-CM_ BO_ 811 "[C] AE_CAN_FD 24B E2E P05 DataID=0x0026 (Pack_TxP05_2 @ 0x01162D64, config @ 0x011619DC, CanIf @ 0x0103A6BC). Exact bitfields confirmed; signal physical scaling [U] pending live bench capture.";
+CM_ BO_ 811 "[C] AE_CAN_FD 24B E2E P05 DataID=0x0026 (Pack_TxP05_2 @ 0x01162D64, Tx_0x32B_Builder @ 0x0134F178..0x0134F554, CanIf @ 0x0103A6BC). 6x 12-bit 0.5A (-1023A offset) currents & 2x 12-bit 0.5V (0..1023V) voltages confirmed [C].";
 CM_ BO_ 133 "[C] AE_CAN_FD 8B CCU Tx (CanIf @ 0x0103A5FC). Internal CCS signal bit-map [U] pending live bench trace.";
 CM_ BO_ 141 "[C] AE_CAN_FD 32B CCU Tx (CanIf @ 0x010363B4). Internal CCS signal bit-map [U] pending live bench trace.";
 CM_ BO_ 165 "[C] AE_CAN_FD 8B CCU Tx (CanIf @ 0x0103A5EC). Internal CCS signal bit-map [U] pending live bench trace.";
@@ -668,3 +668,6 @@ CM_ SG_ 145 I_HV_BATT_0P1A_091 "[C] Consumer_0x091 @ 0x0134B014: 0.1 A/bit, offs
 CM_ SG_ 145 U_HV_BATT_0P5V_091 "[C] Consumer_0x091 @ 0x0134B646: 0.5 V/bit, offset 0 V (0..2000 -> 0..1000.0 V).";
 CM_ SG_ 145 I_LIM_12B_1_091 "[C] Consumer_0x091 @ 0x0134B356: 0.5 A/bit, offset -1023.0 A (-1023..+1023 A).";
 CM_ SG_ 145 I_LIM_12B_2_091 "[C] Consumer_0x091 @ 0x0134B3FC: 0.5 A/bit, offset -1023.0 A (clamped -1000..+1000 A).";
+CM_ SG_ 811 CCU_I_0P5A_1_32B "[C] Tx_0x32B_Builder @ 0x0134F19A: 0.5 A/bit, offset -1023.0 A (-1023..+1023 A, 0xFFD/E/F invalid).";
+CM_ SG_ 811 CCU_U_0P5V_1_32B "[C] Tx_0x32B_Builder @ 0x0134F394: 0.5 V/bit, offset 0 V (0..1023 V, 0x7FE=2046 max).";
+CM_ SG_ 811 CCU_I_0P5A_6_32B "[C] Tx_0x32B_Builder @ 0x0134F4C0: 0.5 A/bit, offset -1023.0 A (param_1+0x1a).";

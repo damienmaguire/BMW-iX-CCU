@@ -57,6 +57,7 @@ class CcuDashApp:
         )
         self.status = cb.CcuStatus()
         self.ctrl = None
+        self.last_dtcs = []
         self._start_controller(transmit=False)
 
     def log_event(self, text):
@@ -131,6 +132,19 @@ class CcuDashApp:
         res = self.ctrl.query_uds_identity(timeout=1.5)
         self.log_event("UDS query complete (%d items)" % len(res))
         return res
+
+    def run_uds_sweep(self):
+        if self.ctrl is None or self.ctrl.ae_bus is None:
+            raise RuntimeError("AE_CAN_FD bus is not open")
+        if not self.armed:
+            self.arm_tx(True)
+            time.sleep(0.25)
+        self.log_event("Running bench DID sweep (%d DIDs)" % len(cb.UDS_SWEEP_DIDS))
+        res = self.ctrl.query_uds_sweep(timeout=0.5)
+        dtcs = self.ctrl.query_uds_dtcs()
+        self.last_dtcs = dtcs or []
+        self.log_event("DID sweep complete; %d active DTCs" % len(self.last_dtcs))
+        return res, self.last_dtcs
 
     def bus_status(self):
         now = time.monotonic()
@@ -249,6 +263,7 @@ class CcuDashApp:
             tx_08a=tx_08a,
             tx_32b=tx_32b,
             uds=uds,
+            dtcs=list(self.last_dtcs),
             rx_frames=rx_frames,
             byte_changes=changes,
             events=list(self.events),
@@ -336,6 +351,9 @@ def make_handler(app):
                 if path == "/api/uds-id":
                     res = app.run_uds_id()
                     return self._send_json(200, dict(ok=True, uds=res, state=app.snapshot()))
+                if path == "/api/uds-sweep":
+                    res, dtcs = app.run_uds_sweep()
+                    return self._send_json(200, dict(ok=True, uds=res, dtcs=dtcs, state=app.snapshot()))
                 if path == "/api/unlock":
                     with app.state.lock:
                         if "allow_dcdc" in body:

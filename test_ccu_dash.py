@@ -77,6 +77,14 @@ def test_dash_variants_dcdc_obc_ccs_and_tx_decoding(extra_args, expected_key, ex
         code, uds_res = _post(base + "/api/uds-id", {})
         assert code == 200 and any(expected_swfl in v for v in uds_res["uds"].values())
 
+        # Bench DID sweep + labelled DTCs
+        code, sw = _post(base + "/api/uds-sweep", {})
+        assert code == 200 and sw["ok"]
+        assert any(k.startswith("22 E680") for k in sw["uds"])
+        assert [d["code"] for d in sw["dtcs"]] == ["0x224050", "0xD79012"]
+        assert sw["state"]["dtcs"][1]["group"].startswith("CAN / E2E")
+        assert sw["state"]["tx_32b"]["u1_v"] == pytest.approx(365.0)
+
         # Unlock + enable DCDC, OBC, CCS
         assert _post(base + "/api/unlock", {"allow_dcdc": True, "allow_obc": True, "allow_ccs": True})[0] == 200
         assert _post(base + "/api/dcdc", {"vset_v": 14.5, "enable_mode": 1, "tx_on": True})[0] == 200

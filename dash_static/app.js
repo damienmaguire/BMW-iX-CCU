@@ -76,11 +76,19 @@ function render(s) {
   }
   if (s.tx_32b) {
     const b = s.tx_32b;
-    lines.push("0x32B (CRC=" + (b.crc_ok ? "OK" : "BAD") + ", ALIV=" + b.alive + "): u12=" +
-      [b.u12_b3, b.u12_b4, b.u12_b6, b.u12_b7, b.u12_b9, b.u12_b10, b.u12_b13, b.u12_b14, b.u12_b20, b.u12_b21].join(",") +
+    const f = (v, u) => (v === null || v === undefined) ? "--" : v + " " + u;
+    lines.push("0x32B (CRC=" + (b.crc_ok ? "OK" : "BAD") + ", ALIV=" + b.alive + "): I1..I6 = " +
+      [b.i1_a, b.i2_a, b.i3_a, b.i4_a, b.i5_a, b.i6_a].map(v => f(v, "A")).join(", ") +
+      " | U1 = " + f(b.u1_v, "V") + ", U2 = " + f(b.u2_v, "V") +
+      (Object.keys(b.flags || {}).length ? " | flags " + JSON.stringify(b.flags) : "") +
       " | u16=" + b.u16_b16 + "," + b.u16_b18 + " | stat=" + b.stat_b12lo + "," + b.stat_b12hi + "," + b.stat_b23lo + "," + b.stat_b23hi);
   }
   if (lines.length) document.getElementById("txDecodedBox").textContent = lines.join("\n");
+
+  if (s.dtcs && s.dtcs.length) {
+    document.getElementById("dtcBox").textContent = "Active DTCs (" + s.dtcs.length + "):\n" +
+      s.dtcs.map(d => "  " + d.code + " st=0x" + d.status.toString(16).toUpperCase() + "  " + d.group).join("\n");
+  }
 
   const tbody = document.getElementById("rxBody");
   tbody.innerHTML = (s.rx_frames || []).map(f =>
@@ -109,6 +117,10 @@ document.getElementById("recBtn").onclick = async () => render(await post("/api/
 document.getElementById("exportBtn").onclick = () => { window.location = "/api/export.csv"; };
 document.getElementById("udsBtn").onclick = async () => {
   const res = await post("/api/uds-id", {});
+  if (res.state) render(res.state);
+};
+document.getElementById("sweepBtn").onclick = async () => {
+  const res = await post("/api/uds-sweep", {});
   if (res.state) render(res.state);
 };
 document.getElementById("unlockDcdc").onchange = async (e) => render(await post("/api/unlock", { allow_dcdc: e.target.checked }));

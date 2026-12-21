@@ -77,6 +77,14 @@ Try it with no CAN hardware using the built-in simulator:
 python3 ccu_bench.py --uds-id --mock
 ```
 
+Read the key bench DIDs and active DTCs (with plain-English fault groups):
+
+```bash
+python3 ccu_bench.py --uds-sweep
+```
+
+Full DID / DTC / inlet NTC / telemetry notes: [docs/ccu01/CCU01_UDS_AND_TELEMETRY.md](docs/ccu01/CCU01_UDS_AND_TELEMETRY.md)
+
 Interactive bench shell (starts in safe standby; unlock only what you need):
 
 ```bash
