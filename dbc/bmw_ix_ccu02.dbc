@@ -1,0 +1,819 @@
+VERSION ""
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    CAT_DEF_
+    CAT_
+    FILTER
+    BA_DEF_DEF_
+    EV_DATA_
+    ENVVAR_DATA_
+    SGTYPE_
+    SGTYPE_VAL_
+    BA_DEF_SGTYPE_
+    BA_SGTYPE_
+    SIG_TYPE_REF_
+    VAL_TABLE_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SIGTYPE_VALTYPE_
+    BO_TX_BU_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SG_MUL_VAL_
+
+BS_:
+
+BU_: CCU_02_EV BENCH_HOST TESTER
+
+BO_ 1296 NM_BENCH_WAKE_510: 8 BENCH_HOST
+ SG_ NM_SrcNodeId : 0|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ NM_CBV : 8|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ NM_UserData : 16|48@1+ (1,0) [0|281474976710655] "" CCU_02_EV
+
+BO_ 1338 NM_CCU02_TX_53A: 8 CCU_02_EV
+ SG_ NM_SrcNodeId : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ NM_CBV : 8|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ NM_UserData : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1466 ALIVE_CCU02_TX_5BA: 8 CCU_02_EV
+ SG_ Alive_Raw : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1777 UDS_REQ_TESTER_6F1: 64 TESTER
+ SG_ UDS_TargetAddr : 0|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ UDS_PCI : 8|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ UDS_Payload0 : 16|48@1+ (1,0) [0|281474976710655] "" CCU_02_EV
+
+BO_ 1594 UDS_RESP_CCU02_63A: 64 CCU_02_EV
+ SG_ UDS_TesterAddr : 0|8@1+ (1,0) [0|255] "" TESTER
+ SG_ UDS_PCI : 8|8@1+ (1,0) [0|255] "" TESTER
+ SG_ UDS_Payload0 : 16|48@1+ (1,0) [0|281474976710655] "" TESTER
+
+BO_ 1968 OBD_REQ_7B0: 64 TESTER
+ SG_ OBD_ReqData : 0|64@1+ (1,0) [0|18446744073709551615] "" CCU_02_EV
+
+BO_ 1969 OBD_RESP_7B1: 64 CCU_02_EV
+ SG_ OBD_RespData : 0|64@1+ (1,0) [0|18446744073709551615] "" TESTER
+
+BO_ 60 RX_VEH_STATE_03C: 8 BENCH_HOST
+ SG_ RxSig_242 : 46|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ RxSig_243 : 52|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ RxSig_244 : 58|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ RxSig_245 : 16|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ RxSig_246 : 22|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ RxSig_247 : 28|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ RxSig_248 : 34|6@1+ (1,0) [0|63] "" CCU_02_EV
+
+BO_ 53 RX_SECOC_035: 16 BENCH_HOST
+ SG_ SecOC035_Temp_Lo : 40|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ SecOC035_Temp_Hi : 48|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 58 RX_SECOC_03A: 12 BENCH_HOST
+ SG_ SecOC03A_EvtFlag_Lo : 64|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ SecOC03A_EvtFlag_Hi : 68|4@1+ (1,0) [0|15] "" CCU_02_EV
+
+BO_ 1081 RX_DIRECT_439: 8 BENCH_HOST
+ SG_ Rx439_Byte5 : 40|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ Rx439_Byte6 : 48|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 272 RX_DIRECT_110: 48 BENCH_HOST
+ SG_ RxSig_1163 : 168|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1164 : 180|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1165 : 192|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1166 : 204|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1167 : 216|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1168 : 228|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1169 : 240|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1170 : 252|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1171 : 264|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1172 : 276|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1173 : 288|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1174 : 300|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1175 : 312|12@1+ (1,0) [0|4095] "" CCU_02_EV
+
+BO_ 273 RX_DIRECT_111: 8 BENCH_HOST
+ SG_ RxSig_1136 : 32|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1137 : 0|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 274 RX_DIRECT_112: 8 BENCH_HOST
+ SG_ Rx112_Temp_C : 16|8@1+ (1,-50) [-50|120] "degC" CCU_02_EV
+ SG_ Rx112_Status_2b : 6|2@1+ (1,0) [0|3] "" CCU_02_EV
+ SG_ RxSig_1142 : 32|5@1+ (1,0) [0|31] "" CCU_02_EV
+ SG_ RxSig_1143 : 37|3@1+ (1,0) [0|7] "" CCU_02_EV
+ SG_ RxSig_1144 : 40|5@1+ (1,0) [0|31] "" CCU_02_EV
+ SG_ RxSig_1145 : 45|3@1+ (1,0) [0|7] "" CCU_02_EV
+ SG_ RxSig_1146 : 24|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 299 RX_DIRECT_12B: 8 BENCH_HOST
+ SG_ RxSig_1068 : 22|2@1+ (1,0) [0|3] "" CCU_02_EV
+
+BO_ 308 RX_DIRECT_134: 8 BENCH_HOST
+ SG_ RxSig_396 : 24|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 314 RX_DIRECT_13A: 32 BENCH_HOST
+ SG_ RxSig_1900 : 188|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ RxSig_1901 : 224|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1902 : 176|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1903 : 140|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1904 : 128|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1905 : 164|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1906 : 152|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1907 : 192|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1908 : 84|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1909 : 96|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ RxSig_1910 : 208|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ RxSig_1911 : 248|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1912 : 40|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1913 : 16|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1915 : 0|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ RxSig_1916 : 116|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1919 : 112|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ RxSig_1922 : 124|4@1+ (1,0) [0|15] "" CCU_02_EV
+
+BO_ 326 RX_DIRECT_146: 32 BENCH_HOST
+ SG_ RxSig_1954 : 152|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1955 : 192|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1956 : 84|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1957 : 96|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ RxSig_1958 : 208|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ RxSig_1959 : 248|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1960 : 40|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1961 : 16|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1963 : 0|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ RxSig_1964 : 116|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1966 : 128|10@1+ (1,0) [0|1023] "" CCU_02_EV
+ SG_ RxSig_1967 : 112|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ RxSig_1970 : 124|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ RxSig_1971 : 170|2@1+ (1,0) [0|3] "" CCU_02_EV
+ SG_ RxSig_1973 : 176|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 444 RX_DIRECT_1BC: 8 BENCH_HOST
+ SG_ RxSig_252 : 58|6@1+ (1,0) [0|63] "" CCU_02_EV
+
+BO_ 475 RX_DIRECT_1DB: 8 BENCH_HOST
+ SG_ RxSig_1019 : 12|13@1+ (1,0) [0|8191] "" CCU_02_EV
+ SG_ RxSig_1020 : 25|13@1+ (1,0) [0|8191] "" CCU_02_EV
+
+BO_ 480 RX_DIRECT_1E0: 8 BENCH_HOST
+ SG_ RxSig_399 : 8|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_400 : 16|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_401 : 24|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 897 RX_DIRECT_381: 24 BENCH_HOST
+ SG_ RxSig_1042 : 24|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1043 : 60|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ RxSig_1044 : 8|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ RxSig_1045 : 0|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ RxSig_1046 : 36|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1047 : 48|12@1+ (1,0) [0|4095] "" CCU_02_EV
+ SG_ RxSig_1048 : 12|12@1+ (1,0) [0|4095] "" CCU_02_EV
+
+BO_ 295 RX_SECOC_127: 24 BENCH_HOST
+ SG_ SecOC127_VehState_8b : 112|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ SecOC127_ModeFlag_2b : 22|2@1+ (1,0) [0|3] "" CCU_02_EV
+ SG_ SecOC127_StatusFlag_2b : 40|2@1+ (1,0) [0|3] "" CCU_02_EV
+ SG_ SecOC127_PhysParam_5b : 32|5@1+ (1,0) [0|31] "" CCU_02_EV
+
+BO_ 2461532432 RX_SECOC_12B80110: 16 BENCH_HOST
+ SG_ SecOC12B80110_Ch0_6b : 22|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch1_6b : 28|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch2_6b : 34|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch3_6b : 40|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch4_6b : 46|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch5_6b : 52|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch6_6b : 58|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch7_6b : 10|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC12B80110_Ch8_6b : 4|6@1+ (1,0) [0|63] "" CCU_02_EV
+
+BO_ 2461532944 RX_SECOC_12B80310: 16 BENCH_HOST
+ SG_ SecOC12B80310_SyncWord0 : 24|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ SecOC12B80310_SyncWord1 : 40|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ SecOC12B80310_SyncNibble0 : 8|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ SecOC12B80310_SyncNibble1 : 12|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ SecOC12B80310_SyncByte : 0|8@1+ (1,0) [0|255] "" CCU_02_EV
+
+BO_ 133 CCU02_TX_085: 8 CCU_02_EV
+ SG_ Tx_085_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_085_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_085_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_085_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 138 CCU02_TX_08A: 12 CCU_02_EV
+ SG_ Tx_08A_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_08A_W1 : 64|32@1+ (1,0) [0|4294967295] "" BENCH_HOST
+
+BO_ 141 CCU02_TX_08D: 32 CCU_02_EV
+ SG_ Tx_08D_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_08D_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_08D_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_08D_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 165 CCU02_TX_0A5: 8 CCU_02_EV
+ SG_ Tx_0A5_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_0A5_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_0A5_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_0A5_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 166 CCU02_TX_0A6: 48 CCU_02_EV
+ SG_ Tx_0A6_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_0A6_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_0A6_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_0A6_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_0A6_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_0A6_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 175 CCU02_TX_0AF: 8 CCU_02_EV
+ SG_ Tx_0AF_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_0AF_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_0AF_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_0AF_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 216 CCU02_TX_0D8: 8 CCU_02_EV
+ SG_ Tx_0D8_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_0D8_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_0D8_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_0D8_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 217 CCU02_TX_0D9: 16 CCU_02_EV
+ SG_ Tx_0D9_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_0D9_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 293 CCU02_TX_125: 20 CCU_02_EV
+ SG_ Tx_125_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_125_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_125_W2 : 128|32@1+ (1,0) [0|4294967295] "" BENCH_HOST
+
+BO_ 366 CCU02_TX_16E: 8 CCU_02_EV
+ SG_ Tx_16E_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_16E_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_16E_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_16E_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 381 CCU02_TX_17D: 12 CCU_02_EV
+ SG_ Tx_17D_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_17D_W1 : 64|32@1+ (1,0) [0|4294967295] "" BENCH_HOST
+
+BO_ 392 CCU02_TX_188: 8 CCU_02_EV
+ SG_ Tx_188_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_188_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_188_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_188_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 394 CCU02_TX_18A: 8 CCU_02_EV
+ SG_ Tx_18A_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_18A_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_18A_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_18A_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 410 CCU02_TX_19A: 20 CCU_02_EV
+ SG_ Tx_19A_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_19A_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_19A_W2 : 128|32@1+ (1,0) [0|4294967295] "" BENCH_HOST
+
+BO_ 460 CCU02_TX_1CC: 8 CCU_02_EV
+ SG_ Tx_1CC_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1CC_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1CC_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1CC_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 462 CCU02_TX_1CE: 8 CCU_02_EV
+ SG_ Tx_1CE_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1CE_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1CE_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1CE_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 464 CCU02_TX_1D0: 8 CCU_02_EV
+ SG_ Tx_1D0_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1D0_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1D0_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1D0_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 467 CCU02_TX_1D3: 8 CCU_02_EV
+ SG_ Tx_1D3_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1D3_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1D3_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1D3_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 468 CCU02_TX_1D4: 8 CCU_02_EV
+ SG_ Tx_1D4_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1D4_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1D4_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1D4_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 501 CCU02_TX_1F5: 8 CCU_02_EV
+ SG_ Tx_1F5_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1F5_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1F5_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1F5_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 508 CCU02_TX_1FC: 8 CCU_02_EV
+ SG_ Tx_1FC_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1FC_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1FC_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1FC_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 509 CCU02_TX_1FD: 8 CCU_02_EV
+ SG_ Tx_1FD_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_1FD_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1FD_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_1FD_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 515 CCU02_TX_203: 8 CCU_02_EV
+ SG_ Tx_203_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_203_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_203_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_203_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 526 CCU02_TX_20E: 8 CCU_02_EV
+ SG_ Tx_20E_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_20E_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_20E_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_20E_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 528 CCU02_TX_210: 8 CCU_02_EV
+ SG_ Tx_210_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_210_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_210_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_210_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 532 CCU02_TX_214: 8 CCU_02_EV
+ SG_ Tx_214_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_214_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_214_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_214_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 668 CCU02_TX_29C: 8 CCU_02_EV
+ SG_ Tx_29C_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_29C_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_29C_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_29C_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 682 CCU02_TX_2AA: 8 CCU_02_EV
+ SG_ Tx_2AA_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_2AA_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2AA_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2AA_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 717 CCU02_TX_2CD: 8 CCU_02_EV
+ SG_ Tx_2CD_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_2CD_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2CD_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2CD_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 726 CCU02_TX_2D6: 8 CCU_02_EV
+ SG_ Tx_2D6_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_2D6_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2D6_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2D6_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 752 CCU02_TX_2F0: 8 CCU_02_EV
+ SG_ Tx_2F0_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_2F0_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2F0_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2F0_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 754 CCU02_TX_2F2: 8 CCU_02_EV
+ SG_ Tx_2F2_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_2F2_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2F2_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2F2_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 763 CCU02_TX_2FB: 8 CCU_02_EV
+ SG_ Tx_2FB_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_2FB_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2FB_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2FB_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 765 CCU02_TX_2FD: 32 CCU_02_EV
+ SG_ Tx_2FD_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_2FD_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_2FD_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_2FD_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 766 CCU02_TX_2FE: 8 CCU_02_EV
+ SG_ Tx_2FE_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_2FE_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2FE_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_2FE_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 782 CCU02_TX_30E: 8 CCU_02_EV
+ SG_ Tx_30E_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_30E_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_30E_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_30E_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 811 CCU02_TX_32B: 24 CCU_02_EV
+ SG_ Tx_32B_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_32B_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_32B_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 819 CCU02_TX_333: 8 CCU_02_EV
+ SG_ Tx_333_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_333_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_333_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_333_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 832 CCU02_TX_340: 12 CCU_02_EV
+ SG_ Tx_340_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_340_W1 : 64|32@1+ (1,0) [0|4294967295] "" BENCH_HOST
+
+BO_ 839 CCU02_TX_347: 8 CCU_02_EV
+ SG_ Tx_347_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_347_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_347_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_347_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 860 CCU02_TX_35C: 8 CCU_02_EV
+ SG_ Tx_35C_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_35C_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_35C_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_35C_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1054 CCU02_TX_41E: 8 CCU_02_EV
+ SG_ Tx_41E_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_41E_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_41E_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_41E_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1115 CCU02_TX_45B: 64 CCU_02_EV
+ SG_ Tx_45B_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_45B_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_45B_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_45B_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_45B_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_45B_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_45B_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_45B_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1117 CCU02_TX_45D: 8 CCU_02_EV
+ SG_ Tx_45D_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_45D_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_45D_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_45D_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1122 CCU02_TX_462: 64 CCU_02_EV
+ SG_ Tx_462_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_462_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_462_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_462_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_462_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_462_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_462_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_462_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1150 CCU02_TX_47E: 64 CCU_02_EV
+ SG_ Tx_47E_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47E_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47E_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47E_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47E_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47E_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47E_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47E_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1151 CCU02_TX_47F: 64 CCU_02_EV
+ SG_ Tx_47F_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47F_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47F_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47F_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47F_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47F_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47F_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_47F_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1152 CCU02_TX_480: 20 CCU_02_EV
+ SG_ Tx_480_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_480_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_480_W2 : 128|32@1+ (1,0) [0|4294967295] "" BENCH_HOST
+
+BO_ 1153 CCU02_TX_481: 64 CCU_02_EV
+ SG_ Tx_481_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_481_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_481_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_481_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_481_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_481_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_481_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_481_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1155 CCU02_TX_483: 64 CCU_02_EV
+ SG_ Tx_483_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_483_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_483_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_483_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_483_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_483_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_483_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_483_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1160 CCU02_TX_488: 8 CCU_02_EV
+ SG_ Tx_488_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_488_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_488_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_488_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1161 CCU02_TX_489: 8 CCU_02_EV
+ SG_ Tx_489_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_489_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_489_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_489_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1165 CCU02_TX_48D: 64 CCU_02_EV
+ SG_ Tx_48D_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48D_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48D_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48D_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48D_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48D_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48D_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48D_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1166 CCU02_TX_48E: 32 CCU_02_EV
+ SG_ Tx_48E_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48E_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48E_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_48E_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1188 CCU02_TX_4A4: 8 CCU_02_EV
+ SG_ Tx_4A4_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_4A4_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_4A4_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_4A4_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1189 CCU02_TX_4A5: 8 CCU_02_EV
+ SG_ Tx_4A5_Byte0_CRC : 0|8@1+ (1,0) [0|255] "" BENCH_HOST
+ SG_ Tx_4A5_AliveCnt : 8|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_4A5_HiNib1 : 12|4@1+ (1,0) [0|15] "" BENCH_HOST
+ SG_ Tx_4A5_Payload : 16|48@1+ (1,0) [0|281474976710655] "" BENCH_HOST
+
+BO_ 1194 CCU02_TX_4AA: 48 CCU_02_EV
+ SG_ Tx_4AA_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AA_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AA_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AA_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AA_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AA_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1195 CCU02_TX_4AB: 64 CCU_02_EV
+ SG_ Tx_4AB_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AB_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AB_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AB_W3 : 192|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AB_W4 : 256|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AB_W5 : 320|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AB_W6 : 384|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4AB_W7 : 448|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+BO_ 1272 CCU02_TX_4F8: 24 CCU_02_EV
+ SG_ Tx_4F8_W0 : 0|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4F8_W1 : 64|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+ SG_ Tx_4F8_W2 : 128|64@1+ (1,0) [0|18446744073709551615] "" BENCH_HOST
+
+
+BO_ 327 RX_SECOC_147: 24 BENCH_HOST
+ SG_ SecOC147_E2E_Hdr : 0|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ SecOC147_Status_8b : 16|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ SecOC147_Pwr0_W : 52|12@1+ (16,0) [0|64000] "W" CCU_02_EV
+ SG_ SecOC147_Flags_6b : 64|6@1+ (1,0) [0|63] "" CCU_02_EV
+ SG_ SecOC147_Mode0_2b : 80|2@1+ (1,0) [0|3] "" CCU_02_EV
+ SG_ SecOC147_Mode1_2b : 84|2@1+ (1,0) [0|3] "" CCU_02_EV
+
+BO_ 296 RX_SECOC_128: 64 BENCH_HOST
+ SG_ SecOC128_V_VEH_Raw : 0|64@1+ (1,0) [0|18446744073709551615] "" CCU_02_EV
+ SG_ Plain128_SubPDU32_E2E_CRC8 : 256|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ Plain128_SubPDU32_E2E_Ctr : 264|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ OBC_AC_CurrLim_A : 312|8@1+ (0.5,0) [16|32] "A" CCU_02_EV
+
+BO_ 364 RX_SECOC_16C: 16 BENCH_HOST
+ SG_ SecOC16C_V_VEH_Raw : 0|64@1+ (1,0) [0|18446744073709551615] "" CCU_02_EV
+
+BO_ 289 RX_SECOC_121: 32 BENCH_HOST
+ SG_ SecOC121_Raw : 0|64@1+ (1,0) [0|18446744073709551615] "" CCU_02_EV
+
+BO_ 2351222919 RX_SECOC_0C24D087: 16 BENCH_HOST
+ SG_ SecOC0C24D087_Raw : 0|64@1+ (1,0) [0|18446744073709551615] "" CCU_02_EV
+
+BO_ 738 RX_OBC_CTRL_2E2: 16 BENCH_HOST
+ SG_ E2E_CRC16_2E2 : 0|16@1+ (1,0) [0|65535] "" CCU_02_EV
+ SG_ E2E_Ctr_2E2 : 16|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ OBC2E2_Mode_4b : 24|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ OBC2E2_Limit0 : 28|12@1+ (2.5,0) [0|10000] "" CCU_02_EV
+ SG_ OBC2E2_Limit1 : 40|12@1+ (2.5,0) [0|10000] "" CCU_02_EV
+ SG_ OBC2E2_Limit2 : 56|12@1+ (2.5,0) [0|10000] "" CCU_02_EV
+ SG_ OBC2E2_Pct : 72|6@1+ (2,0) [0|100] "%" CCU_02_EV
+
+BO_ 1003 RX_DCDC_CTRL_3EB: 8 BENCH_HOST
+ SG_ E2E_CRC8_3EB : 0|8@1+ (1,0) [0|255] "" CCU_02_EV
+ SG_ E2E_Ctr_3EB : 8|4@1+ (1,0) [0|15] "" CCU_02_EV
+ SG_ DCDC_Mode0_2b : 16|2@1+ (1,0) [0|3] "" CCU_02_EV
+ SG_ DCDC_Flag1_3b : 18|3@1+ (1,0) [0|7] "" CCU_02_EV
+ SG_ DCDC_Flag2_3b : 21|3@1+ (1,0) [0|7] "" CCU_02_EV
+ SG_ DCDC_Vset0_V : 24|12@1+ (0.01,0) [0|29] "V" CCU_02_EV
+ SG_ DCDC_Vset1_V : 36|12@1+ (0.01,0) [0|29] "V" CCU_02_EV
+ SG_ DCDC_EnableMode : 48|3@1+ (1,0) [0|7] "" CCU_02_EV
+ SG_ DCDC_Param_13b : 51|13@1+ (1,0) [0|8191] "" CCU_02_EV
+
+CM_ BO_ 1296 "[C] CanNm Rx wake/keep-alive frame (mask 0x400007FF, CanNm_RxIndication 0x08FF8AA4). Send periodically on bench to keep CCU awake.";
+CM_ BO_ 1338 "[C] CanNm Tx frame from CCU_02_EV (node 0x3A, CanNm_TxConfirmation 0x08FF8AF4). Confirms CCU is awake on AE_CAN_FD.";
+CM_ BO_ 1466 "[C] CCU_02_EV alive/network status Tx frame (0x580 + 0x3A = 0x5BA).";
+CM_ BO_ 1777 "[C] UDS CAN-FD diagnostic request (extended addressing: Byte 0 = 0x3A for CCU_02_EV).";
+CM_ BO_ 1594 "[C] UDS CAN-FD diagnostic response from CCU_02_EV (diag addr 0x3A, Byte 0 = 0xF1).";
+CM_ BO_ 1968 "[C] OBD CAN-FD request to CCU_02_EV.";
+CM_ BO_ 1969 "[C] OBD CAN-FD response from CCU_02_EV.";
+CM_ BO_ 60 "[C] Unauthenticated (No SecOC). Vehicle state / terminal / PWF candidate [I]; exact Com_RxAccessInfo bits [C]. Path=Direct.";
+CM_ BO_ 53 "[C] SecOC[8] authenticated (15B container, ComRxPdu[241]). Timeout DemEv 0x0125 inhibits FiM FIDs 36/38/40/42.";
+CM_ BO_ 58 "[C] SecOC[7] authenticated (8B) [C]. Path=SecOC[7].";
+CM_ BO_ 1081 "[C] AE_CAN_FD Rx frame (ComRxPdu[241]). Path=Direct.";
+CM_ BO_ 272 "[C] Unauthenticated direct AE_CAN_FD Rx (ComRxPdu[181]) [C]. Path=Direct.";
+CM_ BO_ 273 "[C] Unauthenticated direct AE_CAN_FD Rx (ComRxPdu[177]) [C]. Path=Direct.";
+CM_ BO_ 274 "[C] Unauthenticated direct AE_CAN_FD Rx (ComRxPdu[178]) [C]. Path=Direct.";
+CM_ BO_ 299 "[C] Unauthenticated direct AE_CAN_FD Rx (ComRxPdu[166]) [C]. Path=Direct.";
+CM_ BO_ 308 "[C] Unauthenticated direct AE_CAN_FD Rx (ComRxPdu[70]) [C]. Path=Direct.";
+CM_ BO_ 314 "[C] Unauthenticated 32B direct AE_CAN_FD Rx (ComRxPdu[277], 23 signals) [C]. Path=Direct.";
+CM_ BO_ 326 "[C] Unauthenticated 32B direct AE_CAN_FD Rx (ComRxPdu[280], 23 signals) [C]. Path=Direct.";
+CM_ BO_ 444 "[C] Unauthenticated 8B direct AE_CAN_FD Rx (ComRxPdu[38]) [C]. Path=Direct.";
+CM_ BO_ 475 "[C] Unauthenticated 8B direct AE_CAN_FD Rx (ComRxPdu[158]) [C]. Path=Direct.";
+CM_ BO_ 480 "[C] Unauthenticated 8B direct AE_CAN_FD Rx (ComRxPdu[72]) [C]. Path=Direct.";
+CM_ BO_ 897 "[C] Unauthenticated 24B direct AE_CAN_FD Rx (ComRxPdu[163], 17 signals) [C]. Path=Direct.";
+CM_ BO_ 295 "[C] SecOC[1] container (23B: off=0 len=7 unauth + off=7 len=8 SecOC) [C]. Path=Cont(off=0,len=7).";
+CM_ BO_ 2461532432 "[C] SecOC[3] extended 16B container (ComRxPdu[269], 9 signals read at 0x090F4CB0) [C]. Path=Cont(off=8,len=8)+SecOC[3].";
+CM_ BO_ 2461532944 "[C] SecOC[2] extended 16B container (ComRxPdu[250], 8 signals) [C]. Path=Cont(off=8,len=8)+SecOC[2].";
+CM_ BO_ 133 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 138 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=12B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 141 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=32B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 165 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 166 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=48B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 175 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 216 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 217 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=16B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 293 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=20B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 366 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 381 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=12B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 392 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 394 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 410 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=20B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 460 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 462 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 464 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 467 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 468 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 501 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 508 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 509 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 515 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 526 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 528 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 532 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 668 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 682 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 717 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 726 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 752 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 754 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 763 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 765 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=32B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 766 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 782 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 811 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=24B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 819 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 832 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=12B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 839 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 860 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1054 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1115 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1117 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1122 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1150 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1151 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1152 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=20B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1153 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1155 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1160 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1161 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1165 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1166 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=32B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1188 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1189 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=8B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1194 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=48B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1195 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=64B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+CM_ BO_ 1272 "[C] Confirmed AE_CAN_FD Tx frame from CCU_02_EV (CanIf_TxPduConfig ctrl=3, DLC=24B). Signal scaling pending bench capture / Com_TxSigInfo mapping [X].";
+
+CM_ BO_ 327 "[C] SecOC[0] authenticated (24B container, ComRxPdu[237], SG 58). 3 power signals, 0 Core 1 readers; timeout DEMs not in FiM.";
+CM_ BO_ 296 "[C] SecOC[4] authenticated (16B container, ComRxPdu[284], SG 84). BMW V_VEH (0..350 km/h); timeout DEMs not in FiM.";
+CM_ BO_ 364 "[C] SecOC[4] authenticated (Direct, ComRxPdu[284], SG 84). BMW V_VEH (0..350 km/h); timeout DEMs not in FiM.";
+CM_ BO_ 289 "[C] SecOC[5] authenticated (container bytes 16..28, ComRxPdu[273], SG 78). TimeSync/Freshness status.";
+CM_ BO_ 2351222919 "[C] SecOC[6] authenticated (16B extended container, ComRxPdu[246], representative of 0x0C24D087..0x0C24D0FF). Core 0 queue 6, 0 Core 1 readers.";
+
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "ProtocolType" STRING ;
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "BusType" "CAN FD";
+BA_DEF_DEF_ "ProtocolType" "CAN FD";
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN_FD";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "BusType" "CAN FD";
+BA_ "ProtocolType" "CAN FD";
+BA_ "VFrameFormat" BO_ 1296 14;
+BA_ "GenMsgCycleTime" BO_ 1296 200;
+BA_ "VFrameFormat" BO_ 1338 14;
+BA_ "GenMsgCycleTime" BO_ 1338 200;
+BA_ "VFrameFormat" BO_ 1466 14;
+BA_ "VFrameFormat" BO_ 1777 14;
+BA_ "VFrameFormat" BO_ 1594 14;
+BA_ "VFrameFormat" BO_ 1968 14;
+BA_ "VFrameFormat" BO_ 1969 14;
+BA_ "VFrameFormat" BO_ 60 14;
+BA_ "VFrameFormat" BO_ 53 14;
+BA_ "VFrameFormat" BO_ 58 14;
+BA_ "VFrameFormat" BO_ 1081 14;
+BA_ "VFrameFormat" BO_ 272 14;
+BA_ "VFrameFormat" BO_ 273 14;
+BA_ "VFrameFormat" BO_ 274 14;
+BA_ "VFrameFormat" BO_ 299 14;
+BA_ "VFrameFormat" BO_ 308 14;
+BA_ "VFrameFormat" BO_ 314 14;
+BA_ "VFrameFormat" BO_ 326 14;
+BA_ "VFrameFormat" BO_ 444 14;
+BA_ "VFrameFormat" BO_ 475 14;
+BA_ "VFrameFormat" BO_ 480 14;
+BA_ "VFrameFormat" BO_ 897 14;
+BA_ "VFrameFormat" BO_ 295 14;
+BA_ "VFrameFormat" BO_ 2461532432 15;
+BA_ "VFrameFormat" BO_ 2461532944 15;
+BA_ "VFrameFormat" BO_ 133 14;
+BA_ "VFrameFormat" BO_ 138 14;
+BA_ "VFrameFormat" BO_ 141 14;
+BA_ "VFrameFormat" BO_ 165 14;
+BA_ "VFrameFormat" BO_ 166 14;
+BA_ "VFrameFormat" BO_ 175 14;
+BA_ "VFrameFormat" BO_ 216 14;
+BA_ "VFrameFormat" BO_ 217 14;
+BA_ "VFrameFormat" BO_ 293 14;
+BA_ "VFrameFormat" BO_ 366 14;
+BA_ "VFrameFormat" BO_ 381 14;
+BA_ "VFrameFormat" BO_ 392 14;
+BA_ "VFrameFormat" BO_ 394 14;
+BA_ "VFrameFormat" BO_ 410 14;
+BA_ "VFrameFormat" BO_ 460 14;
+BA_ "VFrameFormat" BO_ 462 14;
+BA_ "VFrameFormat" BO_ 464 14;
+BA_ "VFrameFormat" BO_ 467 14;
+BA_ "VFrameFormat" BO_ 468 14;
+BA_ "VFrameFormat" BO_ 501 14;
+BA_ "VFrameFormat" BO_ 508 14;
+BA_ "VFrameFormat" BO_ 509 14;
+BA_ "VFrameFormat" BO_ 515 14;
+BA_ "VFrameFormat" BO_ 526 14;
+BA_ "VFrameFormat" BO_ 528 14;
+BA_ "VFrameFormat" BO_ 532 14;
+BA_ "VFrameFormat" BO_ 668 14;
+BA_ "VFrameFormat" BO_ 682 14;
+BA_ "VFrameFormat" BO_ 717 14;
+BA_ "VFrameFormat" BO_ 726 14;
+BA_ "VFrameFormat" BO_ 752 14;
+BA_ "VFrameFormat" BO_ 754 14;
+BA_ "VFrameFormat" BO_ 763 14;
+BA_ "VFrameFormat" BO_ 765 14;
+BA_ "VFrameFormat" BO_ 766 14;
+BA_ "VFrameFormat" BO_ 782 14;
+BA_ "VFrameFormat" BO_ 811 14;
+BA_ "VFrameFormat" BO_ 819 14;
+BA_ "VFrameFormat" BO_ 832 14;
+BA_ "VFrameFormat" BO_ 839 14;
+BA_ "VFrameFormat" BO_ 860 14;
+BA_ "VFrameFormat" BO_ 1054 14;
+BA_ "VFrameFormat" BO_ 1115 14;
+BA_ "VFrameFormat" BO_ 1117 14;
+BA_ "VFrameFormat" BO_ 1122 14;
+BA_ "VFrameFormat" BO_ 1150 14;
+BA_ "VFrameFormat" BO_ 1151 14;
+BA_ "VFrameFormat" BO_ 1152 14;
+BA_ "VFrameFormat" BO_ 1153 14;
+BA_ "VFrameFormat" BO_ 1155 14;
+BA_ "VFrameFormat" BO_ 1160 14;
+BA_ "VFrameFormat" BO_ 1161 14;
+BA_ "VFrameFormat" BO_ 1165 14;
+BA_ "VFrameFormat" BO_ 1166 14;
+BA_ "VFrameFormat" BO_ 1188 14;
+BA_ "VFrameFormat" BO_ 1189 14;
+BA_ "VFrameFormat" BO_ 1194 14;
+BA_ "VFrameFormat" BO_ 1195 14;
+BA_ "VFrameFormat" BO_ 1272 14;
+BA_ "VFrameFormat" BO_ 327 14;
+BA_ "VFrameFormat" BO_ 296 14;
+BA_ "VFrameFormat" BO_ 364 14;
+BA_ "VFrameFormat" BO_ 289 14;
+BA_ "VFrameFormat" BO_ 2351222919 15;
+
+CM_ BO_ 738 "PLAIN CAN-FD (NO SecOC) [C]: E2E Profile 05 (DataID=0x0023, 16B) -> SWC 0x0921718C -> Core 0->1 IPC (0x0924A4BE/ECD6). 3x12-bit limits (2.5/LSB, fallback 10000), 4-bit mode, 6-bit % (2%/LSB).";
+CM_ BO_ 1003 "PLAIN Classic CAN CanIf w4=2 / M_CAN Ctrl4 [I] (NOT AE): E2E P01 DataID=0x0E7A. Vset 0.01V/LSB (14.50V). EnableMode 1..3 (7=SNA). Core1: valid && (mask&0x001C). Pass10: 2 buses for LV.";
+VAL_ 1003 DCDC_EnableMode 0 "Off" 1 "En1" 2 "En2" 3 "En3" 7 "SNA" ;

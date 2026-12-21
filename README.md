@@ -105,6 +105,24 @@ pytest -v
 
 ---
 
+## DBC Files & Reverse-Engineering Findings
+
+- **DBC files**: [`dbc/bmw_ix_ccu01.dbc`](dbc/bmw_ix_ccu01.dbc) (Panasonic 11 kW) and [`dbc/bmw_ix_ccu02.dbc`](dbc/bmw_ix_ccu02.dbc) (Delta 22 kW)
+- **Panasonic 11 kW (`CCU_01_EV`) notes**:
+  - [Overview & variant matrix](docs/ccu01/README.md)
+  - [Bench CAN spec](docs/ccu01/CCU01_BENCH_CAN_SPEC.md)
+  - [Physical bench signals](docs/ccu01/CCU01_PHYSICAL_SIGNALS.md)
+  - [Standalone CCS DC fast-charging analysis](docs/ccu01/CCU01_CCS_ANALYSIS.md)
+  - [Limits & sensors](docs/ccu01/CCU01_LIMITS_AND_SENSORS.md)
+  - [Audit passes](docs/ccu01/CCU01_AUDIT_PASSES.md)
+- **Delta 22 kW (`CCU_02_EV`) notes**:
+  - [Overview](docs/ccu02/README.md)
+  - [Bench CAN spec](docs/ccu02/CCU02_BENCH_CAN_SPEC.md)
+  - [Limits & sensors](docs/ccu02/CCU02_LIMITS_AND_SENSORS.md)
+  - [Audit passes](docs/ccu02/CCU02_AUDIT_PASSES.md)
+
+---
+
 ## License
 
 Licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE).
