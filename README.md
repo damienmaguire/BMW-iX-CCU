@@ -38,10 +38,16 @@ Look for **Delta** / **`CCU220G-01`** on the label:
 
 | Bench Mode | What You Need Wired |
 |---|---|
-| **1. Base Wake & UDS** | **12 V power** (KL30 +12 V, KL31 GND) + **`AE_CAN_FD`** (CAN-FD 500k/2M, 120 Ω terminated). If `0x510` alone does not wake `0x53A`, apply +12 V through a 1–10 kΩ resistor to the BMW `WUP` pin. |
-| **2. LV DC-DC Only** | Base Wake + **HV DC rail** (200–470 V) + **12 V battery/load** on the LV stud + **HVIL loop bridged** + **Secondary Classic CAN** (500k, 120 Ω terminated, carries `0x3EB`). *No AC mains, CP, PP, lock, or NTCs needed.* |
-| **3. AC Charging (OBC)** | LV DC-DC wiring + **AC mains** (L1/N/PE or 3-ph L1/L2/L3/N/PE) + **CP** (1 kHz PWM) + **PP resistor to PE** (`680 Ω` = 16 A, `220 Ω` = 32 A) + **charge-port lock actuator or spoofed lock switch** + **`10 kΩ` resistor** on external AC inlet NTC pins (~25 °C). |
+| **1. Base Wake & UDS** | **12 V power** on `A662*1B` Pin **5** (KL30 +12 V) and Pin **6** (KL31 GND) + **`AE_CAN_FD`** on Pins **13/14** (CAN-FD 500k/2M, 120 Ω terminated). If `0x510` alone does not wake `0x53A`, apply +12 V through a 1–10 kΩ resistor to Pin **51** `ETH_WUP`. |
+| **2. LV DC-DC Only** | Base Wake + **HV DC rail** (200–470 V) on `A662*6B` + **12 V battery/load** on LV stud `A662*3B` / ground stud `A662*4B` + **HVIL loop bridged** + **Secondary Classic CAN** (500k, 120 Ω terminated, carries `0x3EB`). *No AC mains, CP, PP, lock, or NTCs needed.* |
+| **3. AC Charging (OBC)** | LV DC-DC wiring + **AC mains** on `A662*2B` (L1/N/PE or 3-ph L1/L2/L3/N/PE) + **CP** on Pin **19** (1 kHz PWM) + **PP** on Pin **31** to PE (`680 Ω` = 16 A, `220 Ω` = 32 A) + **charge-port lock actuator or spoofed lock switch** + **`10 kΩ` resistor** on external AC inlet NTC pins (~25 °C). |
 | **4. CCS DC Fast Charge** | Base Wake + **HVIL bridged** + **short twisted CP + PE** (carries 5% PWM + PLC RF) + **PP** + **CCS inlet lock & feedback** + **`10 kΩ` resistors** on DC+ and DC- pin NTCs. **Important**: the CCU does **not** drive external HV DC contactors — your VCU/BMS must close them during PreCharge (`|EVSE_V - Pack_V| < 20 V`) and open them after current drops below 5 A. |
+
+### CCU `A662*1B` 58-pin LV connector pinout
+
+BMW ISTA mating-face pinout for Combined Charging Unit **`N8`**, connector **`A662*1B`** (BMW PN `8526162` / `12528526161`). The diagram looks into the CCU male header from outside (wire-entry side of the female harness plug). Full pin table: [docs/ccu01/CCU01_PHYSICAL_SIGNALS.md](docs/ccu01/CCU01_PHYSICAL_SIGNALS.md). Printable / downloadable PDF: [docs/images/bmw_ix_ccu_a662_1b_pinout_mating_face.pdf](docs/images/bmw_ix_ccu_a662_1b_pinout_mating_face.pdf).
+
+![BMW iX CCU N8 A662*1B 58-pin mating-face pinout](docs/images/bmw_ix_ccu_a662_1b_pinout_mating_face.png)
 
 ---
 
@@ -121,7 +127,7 @@ pytest -v
 - **Panasonic 11 kW (`CCU_01_EV`) notes**:
   - [Overview & variant matrix](docs/ccu01/README.md)
   - [Bench CAN spec](docs/ccu01/CCU01_BENCH_CAN_SPEC.md)
-  - [Physical bench signals](docs/ccu01/CCU01_PHYSICAL_SIGNALS.md)
+  - [Physical bench signals & `A662*1B` pinout](docs/ccu01/CCU01_PHYSICAL_SIGNALS.md)
   - [Standalone CCS DC fast-charging analysis](docs/ccu01/CCU01_CCS_ANALYSIS.md)
   - [Limits & sensors](docs/ccu01/CCU01_LIMITS_AND_SENSORS.md)
   - [Audit passes](docs/ccu01/CCU01_AUDIT_PASSES.md)
