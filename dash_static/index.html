@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMW iX CCU Bench Dash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-title" id="brandTitle">iX CCU_01_EV</div>
+    <div class="brand-sub" id="brandSub">Gen 5 BMW CCU bench dash</div>
+  </div>
+  <div class="pill" id="variantPill">CCU01</div>
+  <div class="pill big" id="modePill">LISTEN-ONLY</div>
+  <div class="chip bus" id="aeChip">AE_CAN_FD --</div>
+  <div class="chip bus" id="secChip">SEC_CAN --</div>
+  <div class="pill" id="awakePill">CCU ASLEEP</div>
+  <div class="spacer"></div>
+  <button class="btn" id="armBtn">Arm TX (Wake 0x510)</button>
+  <button class="btn" id="recBtn">&#9679; Record</button>
+  <button class="btn" id="exportBtn">Export CSV</button>
+  <button class="estop" id="estopBtn" title="Disable LV DC-DC, OBC & CCS immediately (Esc)">E-STOP<br><small>SAFE STOP</small></button>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<main class="grid">
+  <section class="card">
+    <div class="card-head">
+      <span class="card-title">STEP 1 &middot; UDS IDENTITY &amp; DTC CHECK (0x6F1 &rarr; 0x63A)</span>
+      <button class="btn primary" id="udsBtn">Query SWFL &amp; DTCs</button>
+    </div>
+    <p class="note" id="variantSummary">Active profile loading...</p>
+    <pre class="mono-box" id="udsBox">Not queried yet.</pre>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="card-title">LV DC-DC CONTROL &middot; 0x3EB ON SEC_CAN (E2E P01 0x0E7A)</span>
+      <label class="toggle"><input type="checkbox" id="unlockDcdc"> Unlock LV DC-DC</label>
+    </div>
+    <div class="controls">
+      <label id="dcdcVLabel">Voltage Setpoint (11.50&ndash;15.50 V):
+        <input type="number" id="dcdcVset" min="11.50" max="15.50" step="0.10" value="14.50">
+      </label>
+      <label>EnableMode:
+        <select id="dcdcMode">
+          <option value="0">0 &middot; Disabled (Safe)</option>
+          <option value="1">1 &middot; Enable Mode 1</option>
+          <option value="2">2 &middot; Enable Mode 2</option>
+          <option value="3">3 &middot; Enable Mode 3</option>
+        </select>
+      </label>
+      <button class="btn primary" id="dcdcApply">Apply 0x3EB</button>
+      <button class="btn" id="dcdcOff">Disable LV</button>
+    </div>
+    <p class="note">Needs 2 CAN buses: AE_CAN_FD (0x510 wake) + SEC_CAN Classic 500k (0x3EB) + HVIL bridge. CP/PP not needed.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="card-title">OBC AC CHARGER &middot; 0x128 &amp; 0x2E2 ON AE_CAN_FD</span>
+      <label class="toggle"><input type="checkbox" id="unlockObc"> Unlock OBC</label>
+    </div>
+    <div class="controls">
+      <label id="obcAcLabel">AC Limit (4.0&ndash;32.0 A):
+        <input type="number" id="obcAcA" min="4.0" max="32.0" step="0.5" value="16.0">
+      </label>
+      <label>0x2E2 Mode (0..12, 13=init):
+        <input type="number" id="obcMode" min="0" max="15" step="1" value="1">
+      </label>
+      <label>0x2E2 % (0..100):
+        <input type="number" id="obcPct" min="0" max="100" step="2" value="100">
+      </label>
+      <button class="btn primary" id="obcOn">Enable OBC</button>
+      <button class="btn" id="obcOff">Standby</button>
+    </div>
+    <p class="note">Needs CP PWM + PP resistor (680 &Omega; = 16 A, 220 &Omega; = 32 A) + lock feedback + 10 k&Omega; inlet NTC + HVIL + cooling.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="card-title">CCS DC FAST-CHARGE BMS EMULATION &middot; 0x091/0AA &amp; 0x13A/146</span>
+      <label class="toggle"><input type="checkbox" id="unlockCcs"> Unlock CCS</label>
+    </div>
+    <div class="controls">
+      <label>Pack V: <input type="number" id="ccsPackV" min="0" max="500" step="1" value="365"></label>
+      <label>I Limit A: <input type="number" id="ccsILim" min="0" max="400" step="5" value="50"></label>
+      <label>SoC %: <input type="number" id="ccsSoc" min="0" max="100" step="1" value="50"></label>
+      <label>Temp &deg;C: <input type="number" id="ccsTemp" min="-48" max="204" step="1" value="25"></label>
+      <button class="btn primary" id="ccsOn">Start CCS BMS</button>
+      <button class="btn" id="ccsOff">Stop (0 A)</button>
+    </div>
+    <p class="note">DIN 70121 / ISO 15118-2 EIM (NoTLS). <strong>CCU does not drive external HV DC contactors</strong> &mdash; your VCU/BMS must close/open them.</p>
+  </section>
+
+  <section class="card wide">
+    <div class="card-head"><span class="card-title">DECODED CCU TX STATUS &middot; 0x08A (P05 0x0076) &amp; 0x32B (P05 0x0026)</span></div>
+    <pre class="mono-box" id="txDecodedBox">Waiting for 0x08A / 0x32B on AE_CAN_FD...</pre>
+  </section>
+
+  <section class="card wide">
+    <div class="card-head">
+      <span class="card-title">LIVE RX FRAMES &amp; CANDIDATE TX STATUS WATCHER</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bus</th><th>ID</th><th>DLC</th><th>Count</th><th>Age</th><th>Data (hex)</th></tr></thead>
+        <tbody id="rxBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="card-title">RECENT BYTE CHANGES</span></div>
+    <pre class="mono-box" id="chgBox">No changes yet.</pre>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="card-title">EVENT LOG</span></div>
+    <pre class="mono-box" id="evtBox"></pre>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
