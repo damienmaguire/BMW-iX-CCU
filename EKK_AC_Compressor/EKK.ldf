@@ -1,0 +1,297 @@
+/* BMW Electric A/C Compressor (EKK) — Extracted LDF (IHKA5 / BCP / IHKA4)
+ * Generated from static firmware analysis (Pass 1 + Pass 2 independently verified).
+ * Contains BOTH BMW HV-bus LIN EKK variants:
+ *   - EKK_4A (NAD 0x4A, Sup 0x7FFF): TX 0x10 (PID 0x50), TX 0x2A (PID 0x6A), TX 0x0F (PID 0xCF),
+ *                                    RX 0x1F (PID 0x1F), RX 0x30 (PID 0xF0), RX 0x15 (PID 0x55)
+ *   - EKK_03 (NAD 0x03, Sup 0x0002): TX 0x12 (PID 0x92), TX 0x0F (PID 0xCF),
+ *                                    RX 0x11 (PID 0x11), RX 0x13 (PID 0xD3), RX 0x1C (PID 0x9C), RX 0x0D (PID 0x0D)
+ */
+
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: IHKA_BCP, 10 ms, 0.1 ms;
+  Slaves: EKK_4A, EKK_03;
+}
+
+Signals {
+  /* --- EKK Variant #1 (NAD 0x4A): TX 0x10 & TX 0x2A --- */
+  EKK4A_SpeedReq:       8, 255, IHKA_BCP, EKK_4A;
+  EKK4A_HvShutdown:     2,   3, IHKA_BCP, EKK_4A; /* 0=Normal, 1=HV Safe Shutdown */
+  EKK4A_OpMode:         2,   3, IHKA_BCP, EKK_4A;
+  EKK4A_CtrlSubMode:    2,   3, IHKA_BCP, EKK_4A;
+  EKK4A_Reserved_B1:    2,   0, IHKA_BCP, EKK_4A;
+  EKK4A_SecParam_B0:    8, 255, IHKA_BCP, EKK_4A;
+
+  /* --- Shared Query Frame: TX 0x0F --- */
+  EKK_QueryIdx:         4,  15, IHKA_BCP, EKK_4A, EKK_03;
+
+  /* --- EKK Variant #1 (NAD 0x4A): RX 0x1F --- */
+  EKK4A_SpeedAct:       8, 255, EKK_4A, IHKA_BCP;
+  EKK4A_Telem_B1:       8, 255, EKK_4A, IHKA_BCP;
+  EKK4A_Telem_B2:       8, 255, EKK_4A, IHKA_BCP;
+  EKK4A_Telem_B3:       8, 255, EKK_4A, IHKA_BCP;
+  EKK4A_Telem_B4:       8, 255, EKK_4A, IHKA_BCP;
+  EKK4A_Status_B5:      7, 127, EKK_4A, IHKA_BCP;
+  EKK4A_RespErr:        1,   0, EKK_4A, IHKA_BCP;
+  EKK4A_FaultMask_11b: 11, 2047, EKK_4A, IHKA_BCP; /* DTC 0x8011DF, 0x8011EA */
+  EKK4A_State_B7:       3,   7, EKK_4A, IHKA_BCP;
+  EKK4A_Status_B7_Hi:   2,   3, EKK_4A, IHKA_BCP;
+
+  /* --- EKK Variant #1 (NAD 0x4A): RX 0x30 (4b + 10x6b) --- */
+  EKK4A_Ext_Hdr:        4,  15, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F0:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F1:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F2:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F3:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F4:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F5:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F6:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F7:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F8:         6,  63, EKK_4A, IHKA_BCP;
+  EKK4A_Ext_F9:         6,  63, EKK_4A, IHKA_BCP;
+
+  /* --- EKK Variant #1 (NAD 0x4A): RX 0x15 --- */
+  EKK4A_QryEcho:        4,  15, EKK_4A, IHKA_BCP;
+  EKK4A_QryFlag:        1,   1, EKK_4A, IHKA_BCP;
+  EKK4A_QryFault:       2,   3, EKK_4A, IHKA_BCP;
+
+  /* --- EKK Variant #2 (NAD 0x03): TX 0x12 --- */
+  EKK03_SpeedReq:       8, 255, IHKA_BCP, EKK_03;
+  EKK03_PowerLimit:     8, 255, IHKA_BCP, EKK_03;
+  EKK03_HvShutdown:     2,   3, IHKA_BCP, EKK_03; /* 0=Normal, 1=HV Safe Shutdown */
+  EKK03_OpMode:         2,   0, IHKA_BCP, EKK_03;
+
+  /* --- EKK Variant #2 (NAD 0x03): RX 0x11 --- */
+  EKK03_SpeedAct:       8, 255, EKK_03, IHKA_BCP;
+  EKK03_Telem_B1:       8, 255, EKK_03, IHKA_BCP;
+  EKK03_Telem_B2:       8, 255, EKK_03, IHKA_BCP;
+  EKK03_RespErr:        1,   0, EKK_03, IHKA_BCP;
+  EKK03_State_B3:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Status_B3:      4,  15, EKK_03, IHKA_BCP;
+
+  /* --- EKK Variant #2 (NAD 0x03): RX 0x13 (12x 2-bit Faults) --- */
+  EKK03_Flt_B0_0:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_E71473:     2,   3, EKK_03, IHKA_BCP; /* DTC 0xE71473 */
+  EKK03_Flt_B0_4:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B0_6:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B1_0:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B1_2:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B1_4:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B1_6:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B2_0:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B2_2:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B2_4:       2,   3, EKK_03, IHKA_BCP;
+  EKK03_Flt_B2_6:       2,   3, EKK_03, IHKA_BCP;
+
+  /* --- EKK Variant #2 (NAD 0x03): RX 0x1C (4b + 10x6b) --- */
+  EKK03_Ext_Hdr:        4,  15, EKK_03, IHKA_BCP;
+  EKK03_Ext_F0:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F1:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F2:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F3:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F4:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F5:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F6:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F7:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F8:         6,  63, EKK_03, IHKA_BCP;
+  EKK03_Ext_F9:         6,  63, EKK_03, IHKA_BCP;
+
+  /* --- EKK Variant #2 (NAD 0x03): RX 0x0D --- */
+  EKK03_QryEcho:        4,  15, EKK_03, IHKA_BCP;
+  EKK03_QryFault:       2,   3, EKK_03, IHKA_BCP;
+}
+
+Diagnostic_signals {
+  MasterReqB0: 8, 0; MasterReqB1: 8, 0; MasterReqB2: 8, 0; MasterReqB3: 8, 0;
+  MasterReqB4: 8, 0; MasterReqB5: 8, 0; MasterReqB6: 8, 0; MasterReqB7: 8, 0;
+  SlaveRespB0: 8, 0; SlaveRespB1: 8, 0; SlaveRespB2: 8, 0; SlaveRespB3: 8, 0;
+  SlaveRespB4: 8, 0; SlaveRespB5: 8, 0; SlaveRespB6: 8, 0; SlaveRespB7: 8, 0;
+}
+
+Frames {
+  EKK4A_Cmd: 0x10, IHKA_BCP, 2 {
+    EKK4A_SpeedReq,     0;
+    EKK4A_HvShutdown,   8;
+    EKK4A_OpMode,      10;
+    EKK4A_CtrlSubMode, 12;
+    EKK4A_Reserved_B1, 14;
+  }
+
+  EKK4A_SecCmd: 0x2A, IHKA_BCP, 3 {
+    EKK4A_SecParam_B0,  0;
+  }
+
+  EKK_Query: 0x0F, IHKA_BCP, 2 {
+    EKK_QueryIdx,       0;
+  }
+
+  EKK4A_Status1: 0x1F, EKK_4A, 8 {
+    EKK4A_SpeedAct,      0;
+    EKK4A_Telem_B1,      8;
+    EKK4A_Telem_B2,     16;
+    EKK4A_Telem_B3,     24;
+    EKK4A_Telem_B4,     32;
+    EKK4A_Status_B5,    40;
+    EKK4A_RespErr,      47;
+    EKK4A_FaultMask_11b,48;
+    EKK4A_State_B7,     59;
+    EKK4A_Status_B7_Hi, 62;
+  }
+
+  EKK4A_Status2: 0x30, EKK_4A, 8 {
+    EKK4A_Ext_Hdr,  0;
+    EKK4A_Ext_F0,   4;
+    EKK4A_Ext_F1,  10;
+    EKK4A_Ext_F2,  16;
+    EKK4A_Ext_F3,  22;
+    EKK4A_Ext_F4,  28;
+    EKK4A_Ext_F5,  34;
+    EKK4A_Ext_F6,  40;
+    EKK4A_Ext_F7,  46;
+    EKK4A_Ext_F8,  52;
+    EKK4A_Ext_F9,  58;
+  }
+
+  EKK4A_QryResp: 0x15, EKK_4A, 2 {
+    EKK4A_QryEcho,  0;
+    EKK4A_QryFlag,  4;
+    EKK4A_QryFault, 5;
+  }
+
+  EKK03_Cmd: 0x12, IHKA_BCP, 4 {
+    EKK03_SpeedReq,    0;
+    EKK03_PowerLimit,  8;
+    EKK03_HvShutdown, 16;
+    EKK03_OpMode,     18;
+  }
+
+  EKK03_Status1: 0x11, EKK_03, 4 {
+    EKK03_SpeedAct,   0;
+    EKK03_Telem_B1,   8;
+    EKK03_Telem_B2,  16;
+    EKK03_RespErr,   24;
+    EKK03_State_B3,  25;
+    EKK03_Status_B3, 27;
+  }
+
+  EKK03_Faults: 0x13, EKK_03, 3 {
+    EKK03_Flt_B0_0,    0;
+    EKK03_Flt_E71473,  2;
+    EKK03_Flt_B0_4,    4;
+    EKK03_Flt_B0_6,    6;
+    EKK03_Flt_B1_0,    8;
+    EKK03_Flt_B1_2,   10;
+    EKK03_Flt_B1_4,   12;
+    EKK03_Flt_B1_6,   14;
+    EKK03_Flt_B2_0,   16;
+    EKK03_Flt_B2_2,   18;
+    EKK03_Flt_B2_4,   20;
+    EKK03_Flt_B2_6,   22;
+  }
+
+  EKK03_Status2: 0x1C, EKK_03, 8 {
+    EKK03_Ext_Hdr,  0;
+    EKK03_Ext_F0,   4;
+    EKK03_Ext_F1,  10;
+    EKK03_Ext_F2,  16;
+    EKK03_Ext_F3,  22;
+    EKK03_Ext_F4,  28;
+    EKK03_Ext_F5,  34;
+    EKK03_Ext_F6,  40;
+    EKK03_Ext_F7,  46;
+    EKK03_Ext_F8,  52;
+    EKK03_Ext_F9,  58;
+  }
+
+  EKK03_QryResp: 0x0D, EKK_03, 2 {
+    EKK03_QryEcho,  0;
+    EKK03_QryFault, 4;
+  }
+}
+
+Diagnostic_frames {
+  MasterReq: 0x3C {
+    MasterReqB0, 0; MasterReqB1, 8; MasterReqB2, 16; MasterReqB3, 24;
+    MasterReqB4, 32; MasterReqB5, 40; MasterReqB6, 48; MasterReqB7, 56;
+  }
+  SlaveResp: 0x3D {
+    SlaveRespB0, 0; SlaveRespB1, 8; SlaveRespB2, 16; SlaveRespB3, 24;
+    SlaveRespB4, 32; SlaveRespB5, 40; SlaveRespB6, 48; SlaveRespB7, 56;
+  }
+}
+
+Node_attributes {
+  EKK_4A {
+    LIN_protocol = "2.0";
+    configured_NAD = 0x4A;
+    product_id = 0x7FFF, 0x0000, 0x00;
+    response_error = EKK4A_RespErr;
+    P2_min = 50 ms;
+    ST_min = 0 ms;
+    configurable_frames {
+      EKK4A_Status1 = 0x3100;
+      EKK4A_Cmd     = 0x3101;
+      EKK4A_Status2 = 0x3102;
+      EKK4A_SecCmd  = 0x3104;
+      EKK_Query     = 0x3105;
+      EKK4A_QryResp = 0x3106;
+    }
+  }
+
+  EKK_03 {
+    LIN_protocol = "2.0";
+    configured_NAD = 0x03;
+    product_id = 0x0002, 0x0000, 0x00;
+    response_error = EKK03_RespErr;
+    P2_min = 50 ms;
+    ST_min = 0 ms;
+    configurable_frames {
+      EKK03_Faults  = 0x2100;
+      EKK03_Status1 = 0x2101;
+      EKK03_Cmd     = 0x2102;
+      EKK03_Status2 = 0x2103;
+      EKK_Query     = 0x2104;
+      EKK03_QryResp = 0x2105;
+    }
+  }
+}
+
+Schedule_tables {
+  EKK4A_Normal {
+    EKK4A_Cmd     delay 10 ms;
+    EKK4A_Status1 delay 10 ms;
+    EKK4A_Status2 delay 10 ms;
+  }
+
+  EKK4A_Extended {
+    EKK4A_Cmd     delay 10 ms;
+    EKK4A_Status1 delay 10 ms;
+    EKK4A_Status2 delay 10 ms;
+    EKK4A_SecCmd  delay 10 ms;
+  }
+
+  EKK03_Normal {
+    EKK03_Status1 delay 10 ms;
+    EKK03_Cmd     delay 10 ms;
+    EKK03_Faults  delay 10 ms;
+    EKK03_Status2 delay 10 ms;
+  }
+
+  EKK_QueryCycle {
+    EKK4A_QryResp delay 10 ms;
+    EKK03_QryResp delay 10 ms;
+    EKK_Query     delay 10 ms;
+  }
+
+  EKK_BenchProbe {
+    EKK4A_Cmd     delay 10 ms;
+    EKK4A_Status1 delay 10 ms;
+    EKK03_Cmd     delay 10 ms;
+    EKK03_Status1 delay 10 ms;
+    EKK03_Faults  delay 10 ms;
+  }
+}
